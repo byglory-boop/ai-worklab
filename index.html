@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AI 바로알기 · 세팅 제로화 AI 코딩</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --deep: #0f172a;
+      --deep-2: #1e293b;
+      --gold: #eab308;
+      --gold-bright: #facc15;
+      --gold-soft: #fef9c3;
+      --on-deep: #f8fafc;
+      --on-deep-muted: #cbd5e1;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+      --shadow-strong: 0 18px 48px rgba(15, 23, 42, 0.14);
+      --radius: 20px;
+      --radius-sm: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1220;
+        --surface: #131c2b;
+        --surface-alt: #1b2536;
+        --ink: #f1f5f9;
+        --ink-2: #dbe3ee;
+        --muted: #9aa8bd;
+        --border: #263247;
+        --deep: #060b14;
+        --deep-2: #0f172a;
+        --gold-soft: #2a2408;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        --shadow-strong: 0 18px 48px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.66;
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      padding: 0 18px calc(104px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+    }
+
+    svg {
+      max-width: 100%;
+      display: block;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+      padding-top: 18px;
+    }
+
+    /* ── 상단 바 ───────────────────────────── */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      min-width: 0;
+    }
+
+    .brand-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .brand-badge {
+      flex: none;
+      background: var(--navy);
+      color: var(--gold-bright);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .target-pill {
+      flex: none;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #713f12;
+      background: var(--gold-bright);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .target-pill {
+        color: #0f172a;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .brand-name {
+        display: none;
+      }
+    }
+
+    /* ── 공통 ─────────────────────────────── */
+    .section-title {
+      font-size: clamp(21px, 4.6vw, 27px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      font-size: 15.5px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .fine {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-top: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--gold-bright);
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      padding: 16px 22px;
+      border-radius: var(--radius-sm);
+      width: 100%;
+      text-align: center;
+      border: none;
+      box-shadow: 0 8px 20px rgba(234, 179, 8, 0.28);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+      box-shadow: 0 4px 12px rgba(234, 179, 8, 0.24);
+    }
+
+    @media (min-width: 620px) {
+      .btn-primary {
+        width: auto;
+      }
+    }
+
+    /* ── 히어로 ───────────────────────────── */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(260px 180px at 100% 0%, rgba(250, 204, 21, 0.26), rgba(250, 204, 21, 0) 72%),
+        var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 22px 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-eyebrow {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink-2);
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero h1 {
+      font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+      font-size: clamp(29px, 7.2vw, 46px);
+      line-height: 1.22;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--navy);
+      background: linear-gradient(transparent 58%, var(--gold-bright) 58%);
+      padding: 0 2px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .hero h1 em {
+        color: #f8fafc;
+      }
+    }
+
+    .hero-desc {
+      font-size: 16.5px;
+      color: var(--ink-2);
+      max-width: 46em;
+      margin-bottom: 20px;
+      word-break: keep-all;
+    }
+
+    .badge-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 560px) {
+      .badge-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .hero-badge {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      min-width: 0;
+    }
+
+    .hero-badge-icon {
+      flex: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: var(--gold-bright);
+      box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-badge-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .hero-badge b {
+      display: block;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .hero-badge span {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .hero-note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ── 문제 공감 ────────────────────────── */
+    .pain-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+    }
+
+    .quote-callout {
+      position: relative;
+      background: var(--surface-alt);
+      border-left: 4px solid var(--gold);
+      padding: 16px 18px;
+      border-radius: 0 12px 12px 0;
+      margin: 4px 0 18px;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .pain-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .pain-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .pain-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 17px 16px;
+      min-width: 0;
+    }
+
+    .pain-item h3 {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 5px;
+    }
+
+    .pain-item p {
+      font-size: 14.5px;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+
+    /* ── 다크 보장 카드 (패스) ─────────────── */
+    .pass {
+      position: relative;
+      background: linear-gradient(155deg, var(--deep-2) 0%, var(--deep) 62%, #020617 100%);
+      color: var(--on-deep);
+      border-radius: 22px;
+      padding: 24px 20px 20px;
+      box-shadow: var(--shadow-strong);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      overflow: hidden;
+    }
+
+    .pass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(520px 200px at 100% 0%, rgba(250, 204, 21, 0.16), transparent 70%),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 9px);
+      pointer-events: none;
+    }
+
+    .pass-top {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed rgba(203, 213, 225, 0.32);
+    }
+
+    .pass-brand {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--on-deep-muted);
+    }
+
+    .pass-chip {
+      font-family: 'JetBrains Mono', 'Pretendard', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gold-bright);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      border-radius: 6px;
+      padding: 5px 9px;
+      background: rgba(250, 204, 21, 0.08);
+      white-space: nowrap;
+    }
+
+    .pass-title {
+      position: relative;
+      font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+      font-size: clamp(23px, 5.4vw, 31px);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin: 16px 0 6px;
+    }
+
+    .pass-sub {
+      position: relative;
+      font-size: 14.5px;
+      color: var(--on-deep-muted);
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    .pass-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 620px) {
+      .pass-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .pass-item {
+      display: flex;
+      gap: 11px;
+      background: rgba(248, 250, 252, 0.055);
+      border: 1px solid rgba(203, 213, 225, 0.16);
+      border-radius: 13px;
+      padding: 14px 14px;
+      min-width: 0;
+    }
+
+    .pass-check {
+      flex: none;
+      width: 21px;
+      height: 21px;
+      margin-top: 1px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pass-check svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .pass-item h4 {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      margin-bottom: 3px;
+    }
+
+    .pass-item p {
+      font-size: 13.5px;
+      color: var(--on-deep-muted);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    .pass-foot {
+      position: relative;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(203, 213, 225, 0.24);
+      font-size: 12.5px;
+      color: var(--on-deep-muted);
+      word-break: keep-all;
+    }
+
+    /* ── 어드바이저 ───────────────────────── */
+    .advisor {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .adv-step + .adv-step {
+      margin-top: 20px;
+    }
+
+    .step-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 11px;
+    }
+
+    .step-num {
+      flex: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--gold-bright);
+      font-size: 12.5px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .step-num {
+        background: var(--gold-bright);
+        color: #0f172a;
+      }
+    }
+
+    .chip-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    @media (min-width: 520px) {
+      .chip-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .chip {
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 12px;
+      cursor: pointer;
+      text-align: center;
+      min-width: 0;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .chip:active {
+      transform: scale(0.98);
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #f8fafc;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+    }
+
+    .chip[aria-pressed="true"] .chip-mark {
+      background: var(--gold-bright);
+      color: #0f172a;
+      border-color: var(--gold-bright);
+    }
+
+    .chip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .chip-mark {
+      flex: none;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .chip-mark svg {
+      width: 11px;
+      height: 11px;
+      opacity: 0;
+    }
+
+    .chip[aria-pressed="true"] .chip-mark svg {
+      opacity: 1;
+    }
+
+    .adv-result {
+      margin-top: 22px;
+    }
+
+    .adv-placeholder {
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius-sm);
+      padding: 20px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14.5px;
+      word-break: keep-all;
+    }
+
+    .adv-placeholder b {
+      display: block;
+      color: var(--ink-2);
+      font-size: 15.5px;
+      margin-bottom: 4px;
+    }
+
+    .track-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--bg);
+      animation: rise 0.28s ease both;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .track-head {
+      background: var(--navy);
+      color: #f8fafc;
+      padding: 18px 18px 16px;
+    }
+
+    .track-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #0f172a;
+      background: var(--gold-bright);
+      border-radius: 6px;
+      padding: 4px 8px;
+      margin-bottom: 9px;
+    }
+
+    .track-head h3 {
+      font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+      font-size: 23px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .track-head p {
+      font-size: 14px;
+      color: #cbd5e1;
+      word-break: keep-all;
+    }
+
+    .track-body {
+      padding: 18px;
+    }
+
+    .track-steps {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .track-steps li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 14.5px;
+      color: var(--ink-2);
+      word-break: keep-all;
+    }
+
+    .track-steps .n {
+      flex: none;
+      width: 21px;
+      height: 21px;
+      border-radius: 6px;
+      background: var(--gold-soft);
+      color: #854d0e;
+      font-family: 'JetBrains Mono', 'Pretendard', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .track-steps .n {
+        color: var(--gold-bright);
+      }
+    }
+
+    .track-meta {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 620px) {
+      .track-meta {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .track-meta > div {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      min-width: 0;
+    }
+
+    .track-meta b {
+      display: block;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .track-meta p {
+      font-size: 14px;
+      color: var(--ink-2);
+      word-break: keep-all;
+    }
+
+    .track-card .btn-primary {
+      width: 100%;
+    }
+
+    /* ── 수업 흐름 ────────────────────────── */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+      counter-reset: flow;
+    }
+
+    @media (min-width: 700px) {
+      .flow-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .flow-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 15px;
+      min-width: 0;
+      position: relative;
+    }
+
+    .flow-item .flow-num {
+      font-family: 'JetBrains Mono', 'Pretendard', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 7px;
+    }
+
+    .flow-item h3 {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .flow-item p {
+      font-size: 13.5px;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+
+    /* ── 시뮬레이터 (다크) ────────────────── */
+    .sim {
+      background: linear-gradient(160deg, var(--deep-2) 0%, var(--deep) 70%, #020617 100%);
+      color: var(--on-deep);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-strong);
+      border: 1px solid rgba(203, 213, 225, 0.14);
+    }
+
+    .sim .section-title {
+      color: #f8fafc;
+    }
+
+    .sim .section-sub {
+      color: var(--on-deep-muted);
+      margin-bottom: 20px;
+    }
+
+    .sim .eyebrow {
+      color: var(--gold-bright);
+    }
+
+    .slider-block + .slider-block {
+      margin-top: 18px;
+    }
+
+    .slider-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+
+    .slider-top label {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--on-deep);
+      word-break: keep-all;
+    }
+
+    .slider-val {
+      flex: none;
+      font-family: 'JetBrains Mono', 'Pretendard', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.32);
+      border-radius: 7px;
+      padding: 3px 9px;
+      white-space: nowrap;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 30px;
+      background: transparent;
+      cursor: pointer;
+      display: block;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 7px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-bright) var(--fill, 30%), rgba(203, 213, 225, 0.22) var(--fill, 30%));
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      margin-top: -8.5px;
+      border-radius: 50%;
+      background: #f8fafc;
+      border: 4px solid var(--gold-bright);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(203, 213, 225, 0.22);
+    }
+
+    input[type="range"]::-moz-range-progress {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--gold-bright);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #f8fafc;
+      border: 4px solid var(--gold-bright);
+    }
+
+    input[type="range"]:focus-visible {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 4px;
+      border-radius: 999px;
+    }
+
+    .slider-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--on-deep-muted);
+      margin-top: 2px;
+      font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    }
+
+    .sim-result {
+      margin-top: 22px;
+      background: rgba(248, 250, 252, 0.05);
+      border: 1px solid rgba(203, 213, 225, 0.18);
+      border-radius: var(--radius-sm);
+      padding: 18px 16px;
+    }
+
+    .sim-result-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 8px 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed rgba(203, 213, 225, 0.22);
+      margin-bottom: 16px;
+    }
+
+    .sim-big {
+      font-family: 'JetBrains Mono', 'Pretendard', monospace;
+      font-size: clamp(38px, 11vw, 56px);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--gold-bright);
+      letter-spacing: -0.03em;
+    }
+
+    .sim-big-unit {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--on-deep);
+      margin-bottom: 6px;
+    }
+
+    .sim-big-label {
+      font-size: 13px;
+      color: var(--on-deep-muted);
+      margin-bottom: 8px;
+      width: 100%;
+    }
+
+    .sim-mini-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .sim-mini {
+      background: rgba(248, 250, 252, 0.04);
+      border: 1px solid rgba(203, 213, 225, 0.14);
+      border-radius: 11px;
+      padding: 11px 12px;
+      min-width: 0;
+    }
+
+    .sim-mini b {
+      display: block;
+      font-family: 'JetBrains Mono', 'Pretendard', monospace;
+      font-size: 19px;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.25;
+    }
+
+    .sim-mini span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--on-deep-muted);
+      margin-top: 2px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
+      margin-bottom: 11px;
+    }
+
+    .bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--on-deep-muted);
+    }
+
+    .bar-top b {
+      font-family: 'JetBrains Mono', 'Pretendard', monospace;
+      font-size: 13px;
+      color: var(--on-deep);
+      font-weight: 700;
+    }
+
+    .bar-track {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(203, 213, 225, 0.14);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.28s ease;
+    }
+
+    .bar-before {
+      background: rgba(203, 213, 225, 0.55);
+    }
+
+    .bar-after {
+      background: var(--gold-bright);
+    }
+
+    .sim .btn-primary {
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .sim .fine {
+      color: var(--on-deep-muted);
+    }
+
+    /* ── 경력/사례 ────────────────────────── */
+    .proof-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .bio-lead {
+      font-size: 15.5px;
+      color: var(--ink-2);
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 20px;
+      padding: 16px 10px;
+      background: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      text-align: center;
+    }
+
+    .stat-val {
+      font-family: 'JetBrains Mono', 'Pretendard', monospace;
+      font-size: clamp(17px, 4.4vw, 24px);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .stat-val {
+        color: var(--gold-bright);
+      }
+    }
+
+    .stat-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .case-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .case-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--bg);
+      min-width: 0;
+    }
+
+    .case-visual {
+      width: 100%;
+      background: var(--surface-alt);
+      display: block;
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .case-visual img {
+      width: 100%;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(9, 18, 33, 0.08);
+    }
+
+    .case-body {
+      padding: 16px;
+    }
+
+    .case-tag {
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #854d0e;
+      margin-bottom: 5px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .case-tag {
+        color: var(--gold-bright);
+      }
+    }
+
+    .case-body h3 {
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .case-body p {
+      font-size: 14px;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+
+    /* ── Before / After ───────────────────── */
+    .ba-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .ba-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .ba-col {
+      border-radius: var(--radius-sm);
+      padding: 18px 16px;
+      border: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .ba-col h3 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+
+    .ba-col h3 .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex: none;
+    }
+
+    .ba-before {
+      background: var(--surface);
+    }
+
+    .ba-before h3 {
+      color: var(--muted);
+    }
+
+    .ba-before .dot {
+      background: var(--muted);
+    }
+
+    .ba-after {
+      background: var(--surface);
+      border-color: rgba(234, 179, 8, 0.55);
+      box-shadow: 0 8px 22px rgba(234, 179, 8, 0.12);
+    }
+
+    .ba-after h3 {
+      color: var(--ink);
+    }
+
+    .ba-after .dot {
+      background: var(--gold);
+    }
+
+    .ba-col ul {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+    }
+
+    .ba-col li {
+      font-size: 14.5px;
+      color: var(--ink-2);
+      padding-left: 17px;
+      position: relative;
+      word-break: keep-all;
+      line-height: 1.55;
+    }
+
+    .ba-col li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      background: var(--border);
+    }
+
+    .ba-after li::before {
+      background: var(--gold);
+    }
+
+    /* ── 수강 대상 ────────────────────────── */
+    .fit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+
+    @media (min-width: 640px) {
+      .fit-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .fit-item {
+      display: flex;
+      gap: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 15px 14px;
+      min-width: 0;
+    }
+
+    .fit-item .tick {
+      flex: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      color: #854d0e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .fit-item .tick {
+        color: var(--gold-bright);
+      }
+    }
+
+    .fit-item .tick svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .fit-item p {
+      font-size: 14.5px;
+      color: var(--ink-2);
+      word-break: keep-all;
+      line-height: 1.55;
+    }
+
+    .fit-item p b {
+      color: var(--ink);
+    }
+
+    /* ── FAQ ──────────────────────────────── */
+    .faq {
+      display: grid;
+      gap: 9px;
+    }
+
+    .faq details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .faq summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 44px 15px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      position: relative;
+      word-break: keep-all;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .faq summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq summary::after {
+      content: "+";
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .faq details[open] summary::after {
+      content: "−";
+    }
+
+    .faq details[open] summary {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq .answer {
+      padding: 14px 16px 16px;
+      font-size: 14.5px;
+      color: var(--ink-2);
+      word-break: keep-all;
+      line-height: 1.68;
+    }
+
+    /* ── 최종 CTA ─────────────────────────── */
+    .final {
+      position: relative;
+      background: linear-gradient(155deg, var(--deep-2) 0%, var(--deep) 65%, #020617 100%);
+      color: var(--on-deep);
+      border-radius: var(--radius);
+      padding: 28px 20px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-strong);
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      overflow: hidden;
+    }
+
+    .final::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -120px;
+      width: 320px;
+      height: 220px;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .final h2 {
+      position: relative;
+      font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+      font-size: clamp(24px, 5.8vw, 34px);
+      line-height: 1.26;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .final p {
+      position: relative;
+      font-size: 14.5px;
+      color: var(--on-deep-muted);
+      margin-bottom: 20px;
+      word-break: keep-all;
+    }
+
+    .final .btn-primary {
+      position: relative;
+      width: 100%;
+    }
+
+    .final .fine {
+      position: relative;
+      color: var(--on-deep-muted);
+      margin-top: 12px;
+    }
+
+    .foot {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.7;
+      padding-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    /* ── 하단 고정 CTA ────────────────────── */
+    .sticky-cta {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--deep);
+      border-top: 1px solid rgba(250, 204, 21, 0.3);
+      padding: 11px 16px calc(11px + env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+      z-index: 30;
+    }
+
+    .sticky-cta-inner {
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sticky-text {
+      display: none;
+      font-size: 14px;
+      font-weight: 700;
+      color: #f8fafc;
+      word-break: keep-all;
+    }
+
+    @media (min-width: 640px) {
+      .sticky-text {
+        display: block;
+      }
+
+      .sticky-cta .btn-primary {
+        width: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">AI 바로알기</span>
+        <span class="brand-name">세팅 제로화 AI 코딩</span>
+      </div>
+      <span class="target-pill">40·50대 비전공자 맞춤</span>
+    </header>
+
+    <!-- 히어로 -->
+    <section class="hero">
+      <div class="hero-eyebrow">코딩을 전혀 해본 적 없는 40·50대 자영업자·직장인이라면</div>
+      <h1>설치와 첫 화면은 제가 다 깔아둘게요.<br /><em>세팅 제로화</em>로 바로 시작하세요</h1>
+      <p class="hero-desc">
+        AI를 쓰고 싶지만 첫 화면부터 막혀 "나랑은 안 맞나 봐" 하고 포기하셨나요?
+        해외 거주 4년 · 국내 중견기업 개발팀 20년 차 현업 개발자가 사전 세팅과 기본 템플릿,
+        AI 규칙(MD 파일)까지 통째로 챙겨드리고 A부터 Z까지 옆에서 알려드립니다.
+      </p>
+
+      <div class="badge-row">
+        <div class="hero-badge">
+          <span class="hero-badge-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/></svg>
+          </span>
+          <div>
+            <b>세팅 0</b>
+            <span>설치·코딩 경험 불필요</span>
+          </div>
+        </div>
+        <div class="hero-badge">
+          <span class="hero-badge-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8z"/></svg>
+          </span>
+          <div>
+            <b>20년 차 현업</b>
+            <span>AI 인트라앱 20개 직접 개발</span>
+          </div>
+        </div>
+        <div class="hero-badge">
+          <span class="hero-badge-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </span>
+          <div>
+            <b>1:1 실전</b>
+            <span>내 업무 도구 1개 완성</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-cta-row">
+        <a class="btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdFQb93hG2qYH8i5cI5lRvE2YQrprdrWQFp_EqNsLTZpQukUQ/viewform">
+          1:1 상담 신청하기
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <span class="hero-note">비전공자 눈높이 · 1:1 화면 공유 진행</span>
+      </div>
+    </section>
+
+    <!-- 문제 공감 -->
+    <section class="pain-box">
+      <h2 class="section-title">혹시 이런 마음으로 멈춰 계셨나요?</h2>
+      <div class="quote-callout">
+        "AI 좋다는 건 알겠는데… 막상 켜보면 뭐부터 눌러야 할지 몰라서 그냥 닫아버렸어요."
+      </div>
+      <div class="pain-list">
+        <div class="pain-item">
+          <h3>첫 진입장벽에서 막힘</h3>
+          <p>프로그램 설치, 검은 화면, 영어 오류 메시지 때문에 시작도 전에 지쳐버립니다.</p>
+        </div>
+        <div class="pain-item">
+          <h3>지레 포기하는 신포도 효과</h3>
+          <p>"역시 개발자나 하는 거지, 내 일엔 아직 일러" 하며 스스로 선을 긋게 됩니다.</p>
+        </div>
+        <div class="pain-item">
+          <h3>자세히 물어볼 곳이 없음</h3>
+          <p>내 업무·가게 상황에 맞게 처음부터 끝까지 차근차근 짚어줄 사람이 없습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 보장 카드 -->
+    <section class="pass" aria-label="세팅 제로화 1:1 보장 카드">
+      <div class="pass-top">
+        <span class="pass-brand">AI 바로알기 · AI업무자동화 스튜디오</span>
+        <span class="pass-chip">PASS: ZERO-SETUP</span>
+      </div>
+      <h2 class="pass-title">세팅 제로화 1:1 실전 패스</h2>
+      <p class="pass-sub">설치부터 첫 결과물까지, 강사가 옆에서 같이 만듭니다.</p>
+      <div class="pass-grid">
+        <div class="pass-item">
+          <span class="pass-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+          </span>
+          <div>
+            <h4>제로 세팅 환경</h4>
+            <p>복잡한 설치·환경 설정은 수업 전에 미리 끝내두고 시작합니다.</p>
+          </div>
+        </div>
+        <div class="pass-item">
+          <span class="pass-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+          </span>
+          <div>
+            <h4>AI 개발헌법 .md 템플릿</h4>
+            <p>AI가 엉뚱한 답을 내지 않도록 정리한 작업 규칙 파일을 그대로 드립니다.</p>
+          </div>
+        </div>
+        <div class="pass-item">
+          <span class="pass-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+          </span>
+          <div>
+            <h4>1:1 맞춤 피드백</h4>
+            <p>화면을 같이 보면서 내 업무에 맞춰 그 자리에서 고쳐 드립니다.</p>
+          </div>
+        </div>
+        <div class="pass-item">
+          <span class="pass-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+          </span>
+          <div>
+            <h4>비전공자·4050 눈높이</h4>
+            <p>용어부터 천천히, 모르는 것은 그때그때 물어보고 넘어갑니다.</p>
+          </div>
+        </div>
+      </div>
+      <p class="pass-foot">수업은 1:1 화면 공유로 진행하며, 회차와 기간은 상담에서 업무 범위에 맞춰 정합니다.</p>
+    </section>
+
+    <!-- 30초 어드바이저 -->
+    <section class="advisor">
+      <span class="eyebrow">30초 맞춤 어드바이저</span>
+      <h2 class="section-title">두 가지만 고르면 내 트랙이 나옵니다</h2>
+      <p class="section-sub">지금 상황과 가장 급한 목표를 눌러보세요. 맞는 수업 순서와 예상 결과를 바로 보여드립니다.</p>
+
+      <div class="adv-step">
+        <div class="step-label"><span class="step-num">1</span>지금 내 상황은</div>
+        <div class="chip-row" id="personaRow" role="group" aria-label="현재 상황 선택">
+          <button type="button" class="chip" data-persona="office" aria-pressed="false">
+            <span class="chip-inner"><span class="chip-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>비개발자·사무직</span>
+          </button>
+          <button type="button" class="chip" data-persona="ceo" aria-pressed="false">
+            <span class="chip-inner"><span class="chip-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>1인 사업·대표</span>
+          </button>
+          <button type="button" class="chip" data-persona="maker" aria-pressed="false">
+            <span class="chip-inner"><span class="chip-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>업무 자동화·앱 제작</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="adv-step">
+        <div class="step-label"><span class="step-num">2</span>가장 급한 목표는</div>
+        <div class="chip-row" id="goalRow" role="group" aria-label="목표 선택">
+          <button type="button" class="chip" data-goal="auto" aria-pressed="false">
+            <span class="chip-inner"><span class="chip-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>반복 업무 자동화</span>
+          </button>
+          <button type="button" class="chip" data-goal="app" aria-pressed="false">
+            <span class="chip-inner"><span class="chip-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>나만의 웹·앱 제작</span>
+          </button>
+          <button type="button" class="chip" data-goal="md" aria-pressed="false">
+            <span class="chip-inner"><span class="chip-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>AI 개발헌법·프롬프트 체계화</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="adv-result" id="advResult" aria-live="polite">
+        <div class="adv-placeholder">
+          <b>2단계까지 고르면 결과가 나옵니다</b>
+          위에서 하나씩 눌러보세요. 30초면 충분합니다.
+        </div>
+      </div>
+    </section>
+
+    <!-- 수업 흐름 -->
+    <section>
+      <h2 class="section-title">수업은 이렇게 진행됩니다</h2>
+      <p class="section-sub">한 번에 몰아 배우지 않습니다. 내 업무 하나를 골라 끝까지 만들어 봅니다.</p>
+      <div class="flow-grid">
+        <div class="flow-item">
+          <div class="flow-num">STEP 01</div>
+          <h3>업무 진단</h3>
+          <p>매주 반복하는 일 중에서 자동화 효과가 큰 것 하나를 같이 고릅니다.</p>
+        </div>
+        <div class="flow-item">
+          <div class="flow-num">STEP 02</div>
+          <h3>세팅 제로화</h3>
+          <p>설치·환경 설정·기본 템플릿을 미리 맞춰 두고 바로 화면을 띄웁니다.</p>
+        </div>
+        <div class="flow-item">
+          <div class="flow-num">STEP 03</div>
+          <h3>같이 만들기</h3>
+          <p>화면을 공유한 채로 한 줄씩 같이 치면서 내 업무 도구를 완성합니다.</p>
+        </div>
+        <div class="flow-item">
+          <div class="flow-num">STEP 04</div>
+          <h3>혼자 돌리기</h3>
+          <p>규칙 파일과 순서를 정리해 드려, 수업이 끝난 뒤에도 혼자 고쳐 씁니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 시뮬레이터 -->
+    <section class="sim">
+      <span class="eyebrow">업무 시간 절감 시뮬레이터</span>
+      <h2 class="section-title">내 반복 업무, 한 달에 몇 시간이 사라질까?</h2>
+      <p class="section-sub">두 개만 움직여 보세요. 지금 쓰는 시간과 자동화 후 남는 시간을 바로 비교해 드립니다.</p>
+
+      <div class="slider-block">
+        <div class="slider-top">
+          <label for="sWeek">1인당 주당 반복 업무 시간</label>
+          <output class="slider-val" id="oWeek" for="sWeek">8시간</output>
+        </div>
+        <input type="range" id="sWeek" min="1" max="30" step="1" value="8" aria-describedby="simNote" />
+        <div class="slider-scale"><span>1시간</span><span>30시간</span></div>
+      </div>
+
+      <div class="slider-block">
+        <div class="slider-top">
+          <label for="sPeople">함께 적용할 인원</label>
+          <output class="slider-val" id="oPeople" for="sPeople">3명</output>
+        </div>
+        <input type="range" id="sPeople" min="1" max="10" step="1" value="3" />
+        <div class="slider-scale"><span>1명</span><span>10명</span></div>
+      </div>
+
+      <div class="sim-result">
+        <div class="sim-result-top">
+          <div class="sim-big" id="rMonth">73</div>
+          <div class="sim-big-unit">시간 / 월</div>
+          <div class="sim-big-label">자동화로 줄어드는 반복 업무 시간 (추정)</div>
+        </div>
+
+        <div class="sim-mini-row">
+          <div class="sim-mini">
+            <b id="rYear">876시간</b>
+            <span>연간 확보 시간</span>
+          </div>
+          <div class="sim-mini">
+            <b id="rDays">9.1일</b>
+            <span>8시간 근무일 환산</span>
+          </div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-top"><span>지금 · 월 반복 업무 총량</span><b id="rTotal">104시간</b></div>
+          <div class="bar-track"><div class="bar-fill bar-before" id="barBefore" style="width:100%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-top"><span>자동화 후 · 월 남는 시간</span><b id="rLeft">31시간</b></div>
+          <div class="bar-track"><div class="bar-fill bar-after" id="barAfter" style="width:30%"></div></div>
+        </div>
+
+        <a class="btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdFQb93hG2qYH8i5cI5lRvE2YQrprdrWQFp_EqNsLTZpQukUQ/viewform">
+          내 업무 기준으로 상담 받기
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <p class="fine" id="simNote">* 반복 업무의 70%가 자동화된다고 가정한 계산입니다(월 4.345주 기준). 실제 절감은 업무 성격과 자동화 범위에 따라 달라집니다.</p>
+    </section>
+
+    <!-- 경력 -->
+    <section class="proof-box">
+      <h2 class="section-title">20년 차 현업 개발자의 실제 구축 경험</h2>
+      <p class="bio-lead">
+        해외에서 4년간 거주하고 국내 중견기업 개발팀에서 20년간 실무 시스템을 개발해 왔습니다.
+        노코드부터 최신 바이브코딩까지, 실제 현장에서 돌아가는 업무 도구를 직접 만든 경험 그대로 알려드립니다.
+      </p>
+      <div class="stats-row">
+        <div>
+          <div class="stat-val">20년+</div>
+          <div class="stat-label">중견기업 개발팀 경력</div>
+        </div>
+        <div>
+          <div class="stat-val">20개</div>
+          <div class="stat-label">3개월 인트라앱 구축</div>
+        </div>
+        <div>
+          <div class="stat-val">바이브코딩</div>
+          <div class="stat-label">웹·그룹웨어 실무 적용</div>
+        </div>
+      </div>
+
+      <div class="case-grid">
+        <div class="case-card">
+          <div class="case-visual">
+            <img src="case1.png" alt="업무 자동화 인트라넷 대시보드 화면 — 오늘 처리된 자동화 128건, 구글 시트 자동 연동 상태, 부서별 요청 처리 카드">
+          </div>
+          <div class="case-body">
+            <div class="case-tag">사례 01 · 바이브코딩</div>
+            <h3>3개월 만에 사내 인트라앱 20개 구축</h3>
+            <p>AI와 바이브코딩을 활용해 소규모 인력으로 3개월 만에 웹·그룹웨어와 20여 개 실무 앱을 구축했습니다.</p>
+          </div>
+        </div>
+
+        <div class="case-card">
+          <div class="case-visual">
+            <img src="case2.png" alt="맞춤 업무 진단·도입 효과 시뮬레이터 화면 — 1~5인 팀, 반복 보고서 자동화 선택, 월 반복 작업 24시간, 예상 월 절감 17시간">
+          </div>
+          <div class="case-body">
+            <div class="case-tag">사례 02 · B2B 진단 도구</div>
+            <h3>B2B 맞춤 진단·견적 시뮬레이터 구축</h3>
+            <p>시트를 DB 삼아, 입력한 조건에 따라 절감 시간과 도입 효과를 바로 계산해 주는 어드바이저형 시뮬레이터를 완성했습니다.</p>
+          </div>
+        </div>
+      </div>
+      <p class="fine">* 위 사례는 실제 구축 경험을 정리한 것이며, 수강생 결과물은 업무와 진행 회차에 따라 달라집니다.</p>
+    </section>
+
+    <!-- Before / After -->
+    <section>
+      <h2 class="section-title">수업 전 / 수업 후</h2>
+      <p class="section-sub">같은 사람이 무엇을 할 수 있게 되는지가 기준입니다.</p>
+      <div class="ba-grid">
+        <div class="ba-col ba-before">
+          <h3><span class="dot"></span>수업 전</h3>
+          <ul>
+            <li>AI를 켜도 무엇부터 눌러야 할지 몰라 창을 닫는다</li>
+            <li>유튜브 영상을 따라 하다 설치 단계에서 막힌다</li>
+            <li>"내 업무엔 쓸 데가 없나" 싶어 스스로 포기한다</li>
+            <li>막혔을 때 무엇을 물어야 하는지조차 모른다</li>
+          </ul>
+        </div>
+        <div class="ba-col ba-after">
+          <h3><span class="dot"></span>수업 후</h3>
+          <ul>
+            <li>내 업무 화면 하나가 첫날 눈앞에 뜬다</li>
+            <li>규칙 파일(.md) 덕분에 AI가 같은 형식으로 답한다</li>
+            <li>매주 반복하던 일을 버튼 한 번으로 돌린다</li>
+            <li>혼자서도 고치고 늘릴 수 있는 순서를 안다</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 수강 대상 -->
+    <section>
+      <h2 class="section-title">이런 분께 잘 맞습니다</h2>
+      <div class="fit-grid">
+        <div class="fit-item">
+          <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+          <p><b>40·50대 비전공자</b> — 코딩은 한 줄도 써본 적 없지만 AI는 꼭 써보고 싶은 분</p>
+        </div>
+        <div class="fit-item">
+          <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+          <p><b>자영업·1인 사업</b> — 견적·주문·고객 응대를 직접 처리하며 시간이 늘 부족한 분</p>
+        </div>
+        <div class="fit-item">
+          <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+          <p><b>사무·관리 직무</b> — 엑셀·메일·보고서 반복 업무를 줄이고 싶은 분</p>
+        </div>
+      </div>
+      <p class="fine">* 개발자 취업·대규모 시스템 구축이 목적이거나, 회사 보안상 외부 도구 사용이 막혀 있는 경우에는 상담에서 먼저 확인합니다.</p>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+      <h2 class="section-title">자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>코딩을 전혀 못 하는데 따라갈 수 있을까요?</summary>
+          <div class="answer">네. 이 수업은 코딩을 가르치는 수업이 아니라, AI에게 일을 시켜 결과물을 만드는 수업입니다. 설치와 환경 설정은 제가 미리 맞춰 두고, 화면을 같이 보면서 한 줄씩 진행합니다. 용어도 그때그때 풀어서 설명합니다.</div>
+        </details>
+        <details>
+          <summary>어떤 프로그램을 쓰나요? 비용이 따로 드나요?</summary>
+          <div class="answer">무료로 시작할 수 있는 AI 코딩 도구와 무료 배포 방법으로 진행합니다. 업무에 따라 유료 도구가 더 편한 경우가 있는데, 그럴 때는 결제 전에 무엇이 필요한지 먼저 안내드립니다.</div>
+        </details>
+        <details>
+          <summary>몇 회, 얼마나 걸리나요?</summary>
+          <div class="answer">만들려는 업무 도구의 범위에 따라 다릅니다. 상담에서 업무를 먼저 듣고 회차·기간·비용을 함께 정합니다.</div>
+        </details>
+        <details>
+          <summary>회사·가게 자료를 넣어도 되나요?</summary>
+          <div class="answer">실제 업무 자료로 연습하면 효과가 가장 좋습니다. 다만 고객 개인정보·계약서 같은 민감한 자료는 가린 샘플로 바꿔서 진행하고, 어떤 자료를 넣어도 되는지는 수업 전에 함께 확인합니다.</div>
+        </details>
+        <details>
+          <summary>수업이 끝나면 혼자서도 쓸 수 있나요?</summary>
+          <div class="answer">AI 개발헌법(.md) 규칙 파일과 진행 순서를 정리해서 드립니다. 그래서 다음 업무를 자동화할 때 같은 방식으로 혼자 시작할 수 있습니다.</div>
+        </details>
+        <details>
+          <summary>온라인으로만 하나요?</summary>
+          <div class="answer">기본은 1:1 화면 공유로 진행합니다. 화면을 함께 보면서 진행하므로 지역과 상관없이 참여하실 수 있습니다.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 최종 CTA -->
+    <section class="final">
+      <h2>먼저 상담부터,<br />내 업무 하나 같이 골라봅시다</h2>
+      <p>지금 반복하고 있는 일 하나만 알려주세요. 어디서부터 시작하면 되는지, 얼마나 걸릴지 함께 정리해 드립니다.</p>
+      <a class="btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdFQb93hG2qYH8i5cI5lRvE2YQrprdrWQFp_EqNsLTZpQukUQ/viewform">
+        1:1 상담 신청하기
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <p class="fine">* 신청서에 적어주신 내용은 상담 목적으로만 사용합니다.</p>
+    </section>
+
+    <p class="foot">AI 바로알기 · AI업무자동화 스튜디오<br />세팅 제로화 AI 코딩 1:1 실전 과정</p>
+  </div>
+
+  <div class="sticky-cta">
+    <div class="sticky-cta-inner">
+      <div class="sticky-text">첫 진입장벽, 세팅 제로화로 함께 넘어보세요</div>
+      <a class="btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdFQb93hG2qYH8i5cI5lRvE2YQrprdrWQFp_EqNsLTZpQukUQ/viewform">1:1 상담 신청하기</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdFQb93hG2qYH8i5cI5lRvE2YQrprdrWQFp_EqNsLTZpQukUQ/viewform";
+
+      /* ── 30초 어드바이저 ───────────────── */
+      var personas = {
+        office: {
+          label: "비개발자·사무직",
+          start: "엑셀·메일·보고서 정리처럼 매주 반복되는 사무 업무",
+          examples: "주간 보고서 취합, 거래처 메일 정리, 정산표 만들기"
+        },
+        ceo: {
+          label: "1인 사업·대표",
+          start: "견적·주문·고객 응대처럼 대표가 직접 하던 일",
+          examples: "견적서 작성, 예약·주문 접수, 단골 고객 안내 문구"
+        },
+        maker: {
+          label: "업무 자동화·앱 제작 담당",
+          start: "부서에서 맡은 내부 시스템·데이터 업무",
+          examples: "부서 데이터 정리, 사내 도구 제작, 반복 리포트 생성"
+        }
+      };
+
+      var tracks = {
+        auto: {
+          name: "반복 업무 자동화 트랙",
+          tag: "추천 트랙 · 자동화",
+          lead: "매주 손으로 하던 그 일을 AI에게 넘기는 순서로 갑니다.",
+          steps: [
+            "세팅 제로화 — 작업 환경과 기본 템플릿을 미리 맞춰 드립니다",
+            "AI에게 일 시키는 법 — 요청문과 규칙(.md) 구조를 만듭니다",
+            "반복 업무 하나 고르기 — 스프레드시트·메일·보고서 중 1개",
+            "내 업무 도구 완성 — 버튼 한 번에 돌아가는 자동화 1개"
+          ],
+          result: "매주 반복하던 업무 1건이 '버튼 한 번'으로 끝납니다."
+        },
+        app: {
+          name: "나만의 웹·앱 제작 트랙",
+          tag: "추천 트랙 · 제작",
+          lead: "소개·문의·예약을 받는 내 페이지를 직접 만들어 인터넷에 올립니다.",
+          steps: [
+            "세팅 제로화 — 제작 도구와 기본 뼈대를 미리 준비합니다",
+            "화면 설계 — 꼭 필요한 화면 3개만 추립니다",
+            "바이브코딩 제작 — AI와 대화하며 화면을 완성합니다",
+            "무료 배포와 수정 — 주소를 받고, 바꾸는 법까지 익힙니다"
+          ],
+          result: "내 사업·업무 소개 페이지 1개가 실제 주소로 열립니다."
+        },
+        md: {
+          name: "AI 개발헌법·프롬프트 체계화 트랙",
+          tag: "추천 트랙 · 규칙",
+          lead: "AI가 매번 다른 답을 내지 않도록, 내 프로젝트의 규칙을 문서로 만듭니다.",
+          steps: [
+            "세팅 제로화 — 규칙 파일을 둘 작업 공간을 준비합니다",
+            "AI 개발헌법 .md 작성 — 프로젝트 규칙·금지사항 정리",
+            "프롬프트 세트화 — 반복 지시를 템플릿으로 묶기",
+            "업무·팀에 붙이기 — 누가 써도 같은 형식의 결과"
+          ],
+          result: "내 프로젝트 전용 규칙 파일과 프롬프트 세트가 남습니다."
+        }
+      };
+
+      var personaRow = document.getElementById("personaRow");
+      var goalRow = document.getElementById("goalRow");
+      var advResult = document.getElementById("advResult");
+      var chosen = { persona: null, goal: null };
+
+      function selectChip(row, key, value) {
+        var buttons = row.querySelectorAll(".chip");
+        for (var i = 0; i < buttons.length; i++) {
+          var b = buttons[i];
+          var on = b.getAttribute("data-" + key) === value;
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        }
+      }
+
+      function esc(text) {
+        return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      function render() {
+        if (!chosen.persona && !chosen.goal) {
+          advResult.innerHTML = '<div class="adv-placeholder"><b>2단계까지 고르면 결과가 나옵니다</b>위에서 하나씩 눌러보세요. 30초면 충분합니다.</div>';
+          return;
+        }
+        if (!chosen.goal) {
+          advResult.innerHTML = '<div class="adv-placeholder"><b>' + esc(personas[chosen.persona].label) + ' 이시군요.</b>가장 급한 목표(2단계)까지 고르면 맞춤 트랙을 보여드립니다.</div>';
+          return;
+        }
+        if (!chosen.persona) {
+          advResult.innerHTML = '<div class="adv-placeholder"><b>' + esc(tracks[chosen.goal].name) + ' 방향이 맞으시네요.</b>1단계에서 지금 상황을 고르면 내 업무 예시까지 맞춰 보여드립니다.</div>';
+          return;
+        }
+
+        var p = personas[chosen.persona];
+        var t = tracks[chosen.goal];
+        var stepsHtml = "";
+        for (var i = 0; i < t.steps.length; i++) {
+          stepsHtml += '<li><span class="n">' + (i + 1) + "</span><span>" + esc(t.steps[i]) + "</span></li>";
+        }
+
+        advResult.innerHTML =
+          '<article class="track-card">' +
+            '<div class="track-head">' +
+              '<span class="track-tag">' + esc(t.tag) + "</span>" +
+              "<h3>" + esc(t.name) + "</h3>" +
+              "<p>" + esc(t.lead) + "</p>" +
+            "</div>" +
+            '<div class="track-body">' +
+              '<ul class="track-steps">' + stepsHtml + "</ul>" +
+              '<div class="track-meta">' +
+                "<div><b>내 업무 기준 출발점</b><p>" + esc(p.start) + "</p></div>" +
+                "<div><b>수업이 끝나면</b><p>" + esc(t.result) + "</p></div>" +
+              "</div>" +
+              '<p class="fine" style="margin:0 0 14px">이런 업무로 연습합니다 · ' + esc(p.examples) + "</p>" +
+              '<a class="btn-primary" href="' + FORM + '">이 트랙으로 상담 신청하기 →</a>' +
+            "</div>" +
+          "</article>";
+      }
+
+      function bindRow(row, key, stateKey) {
+        row.addEventListener("click", function (event) {
+          var btn = event.target.closest(".chip");
+          if (!btn || !row.contains(btn)) return;
+          var value = btn.getAttribute("data-" + key);
+          chosen[stateKey] = value;
+          selectChip(row, key, value);
+          render();
+        });
+      }
+
+      bindRow(personaRow, "persona", "persona");
+      bindRow(goalRow, "goal", "goal");
+
+      /* ── 시간 절감 시뮬레이터 ─────────── */
+      var sWeek = document.getElementById("sWeek");
+      var sPeople = document.getElementById("sPeople");
+      var oWeek = document.getElementById("oWeek");
+      var oPeople = document.getElementById("oPeople");
+      var rMonth = document.getElementById("rMonth");
+      var rYear = document.getElementById("rYear");
+      var rDays = document.getElementById("rDays");
+      var rTotal = document.getElementById("rTotal");
+      var rLeft = document.getElementById("rLeft");
+      var barBefore = document.getElementById("barBefore");
+      var barAfter = document.getElementById("barAfter");
+
+      var WEEKS = 4.345;
+      var RATE = 0.7;
+
+      function num(n) {
+        return Math.round(n).toLocaleString("ko-KR");
+      }
+
+      function fillTrack(input) {
+        var min = Number(input.min);
+        var max = Number(input.max);
+        var val = Number(input.value);
+        var pct = ((val - min) / (max - min)) * 100;
+        input.style.setProperty("--fill", pct + "%");
+      }
+
+      function updateSim() {
+        var h = Number(sWeek.value);
+        var people = Number(sPeople.value);
+
+        oWeek.textContent = h + "시간";
+        oPeople.textContent = people + "명";
+        fillTrack(sWeek);
+        fillTrack(sPeople);
+
+        var total = h * people * WEEKS;
+        var saved = total * RATE;
+        var left = total - saved;
+
+        rMonth.textContent = num(saved);
+        rTotal.textContent = num(total) + "시간";
+        rLeft.textContent = num(left) + "시간";
+        rYear.textContent = num(saved * 12) + "시간";
+        rDays.textContent = (saved / 8).toFixed(1) + "일";
+        barBefore.style.width = "100%";
+        barAfter.style.width = Math.round((left / total) * 100) + "%";
+      }
+
+      sWeek.addEventListener("input", updateSim);
+      sPeople.addEventListener("input", updateSim);
+      updateSim();
+    })();
+  </script>
+</body>
+</html>
