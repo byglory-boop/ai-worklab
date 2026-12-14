@@ -240,9 +240,10 @@
 
   .weekgrid{
     display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:3px;
-    margin-top:12px;flex:0 0 auto;min-height:206px;
+    margin-top:12px;flex:1 1 auto;min-height:200px;
   }
   .day{
+    position:relative;
     min-width:0;min-height:0;display:flex;flex-direction:column;gap:4px;
     padding:7px 2px 7px;border-radius:12px;
     background:#FCFAF6;border:1px solid var(--line-soft);
@@ -285,14 +286,15 @@
   @keyframes glow{
     0%{opacity:0}30%{opacity:1}100%{opacity:0}
   }
-  .ev .newtag{
-    position:absolute;top:-6px;right:-2px;
-    font-size:6.5px;font-weight:800;letter-spacing:.06em;
+  .daynew{
+    position:absolute;top:3px;right:2px;z-index:2;
+    font-size:6.5px;font-weight:800;letter-spacing:.05em;
     background:var(--kid1);color:#fff;border-radius:4px;padding:1px 3px;
-    box-shadow:0 2px 6px -2px rgba(0,0,0,.35);
+    box-shadow:0 2px 6px -2px rgba(0,0,0,.35);animation:tagIn .3s ease-out;
   }
-  .ev.k2 .newtag{background:var(--kid2)}
-  .ev.fam .newtag{background:var(--fam)}
+  .daynew.k2{background:var(--kid2)}
+  .daynew.fam{background:var(--fam)}
+  @keyframes tagIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
 
   .prep{display:grid;gap:9px}
   .prep-title{margin:0;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--faint)}
@@ -319,7 +321,7 @@
   }
 
   .sheet{
-    margin-top:auto;padding:13px 12px 12px;border-radius:18px;
+    margin-top:14px;padding:13px 12px 12px;border-radius:18px;
     background:#FBF8F2;border:1px solid var(--line-soft);
     display:grid;gap:12px;
   }
@@ -642,10 +644,17 @@
     if(!cell) return null;
     const el = document.createElement('div');
     el.className = 'ev' + (ev.kid === 1 ? ' k1' : ev.kid === 2 ? ' k2' : ' fam') + (isNew ? ' pop new' : '');
-    el.innerHTML = (isNew ? '<span class="newtag">NEW</span>' : '') + escapeHTML(ev.title);
+    el.innerHTML = escapeHTML(ev.title);
     el.title = (ev.kid ? KID_NAME[ev.kid] : '가족') + ' · ' + ev.title + (ev.memo ? ' (' + ev.memo + ')' : '');
     cell.append(el);
-    if(isNew){ setTimeout(() => el.classList.remove('new'), 2400); }
+    if(isNew){
+      const dayEl = cell.closest('.day');
+      const tag = document.createElement('span');
+      tag.className = 'daynew' + (ev.kid === 1 ? '' : ev.kid === 2 ? ' k2' : ' fam');
+      tag.textContent = 'NEW';
+      dayEl.append(tag);
+      setTimeout(() => { el.classList.remove('new'); tag.remove(); }, 2400);
+    }
     return el;
   }
 
