@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide style="color-scheme: light">
+<html lang="ko" style="color-scheme: light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,113 +7,175 @@
 <style>
   :root{
     color-scheme: light;
-    --paper:#F8F3EA;
+    --paper:#F3EDE2;
     --card:#FFFFFF;
     --ink:#1B2028;
     --muted:#6E7480;
     --faint:#9AA0AA;
     --line:#E8E2D6;
-    --line-soft:#F0EBE1;
+    --line-soft:#F1ECE2;
     --kid1:#D9553A;
     --kid1-soft:#FBEAE4;
+    --kid1-deep:#8E3520;
     --kid2:#137F83;
     --kid2-soft:#E2F1EF;
+    --kid2-deep:#0C5D60;
     --fam:#2C3A63;
     --fam-soft:#E9EDF7;
     --chalk:#20293D;
     --ok:#0E8A5F;
-    --shadow: 0 18px 45px -22px rgba(48,38,22,.35), 0 2px 6px rgba(48,38,22,.06);
+    --ease:cubic-bezier(.34,.07,.2,1);
   }
   *{box-sizing:border-box}
   html,body{margin:0}
   body{
-    min-height:100vh;
-    font-family:Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    min-height:100dvh;
+    display:grid;place-items:center;
+    padding:32px 18px;
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
     color:var(--ink);
     background:
-      radial-gradient(900px 480px at 12% -8%, #FDF8EE 0%, rgba(253,248,238,0) 62%),
-      radial-gradient(760px 420px at 92% 4%, #EEF6F2 0%, rgba(238,246,242,0) 58%),
+      radial-gradient(760px 430px at 16% -10%, #FCF6EA 0%, rgba(252,246,234,0) 60%),
+      radial-gradient(700px 420px at 88% 106%, #E8F2EE 0%, rgba(232,242,238,0) 62%),
       var(--paper);
     -webkit-font-smoothing:antialiased;
-    padding:28px 18px calc(40px + env(safe-area-inset-bottom));
   }
   body::before{
     content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-    background-image:radial-gradient(#DFD6C4 .8px, transparent .9px);
-    background-size:22px 22px;opacity:.5;
+    background-image:radial-gradient(#DED4C1 .8px, transparent .9px);
+    background-size:22px 22px;opacity:.45;
   }
-  .stage{
-    position:relative;z-index:1;
-    display:grid;gap:22px;
-    width:100%;max-width:1140px;margin:0 auto;
-    grid-template-columns:minmax(0,1fr);
-    align-items:start;
-  }
-  .topline{
-    grid-column:1/-1;display:flex;align-items:center;gap:10px;
-    font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);
-  }
-  .topline b{font-weight:700;color:#8A826F;letter-spacing:.14em}
-  .topline .dash{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
 
-  /* ── 입력 카드 (폰 화면) ───────────────────────── */
-  .app{
-    background:var(--card);border:1px solid var(--line);border-radius:26px;
-    box-shadow:var(--shadow);overflow:hidden;
-    width:100%;max-width:430px;margin:0 auto;
+  /* ── 스마트폰 프레임 ─────────────────────────── */
+  .phone{
+    position:relative;z-index:1;
+    width:420px;max-width:100%;
+    height:min(824px, calc(100dvh - 64px));
+    display:flex;flex-direction:column;
+    background:var(--card);
+    border:1px solid #E2D9C8;border-radius:40px;
+    box-shadow:
+      0 46px 92px -48px rgba(46,36,20,.52),
+      0 12px 32px -20px rgba(46,36,20,.28),
+      0 0 0 9px rgba(255,255,255,.6);
+    overflow:hidden;
   }
-  .app-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px 14px;border-bottom:1px solid var(--line-soft)}
-  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .statusbar{
+    flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
+    padding:11px 24px 0;font-size:11px;font-weight:700;letter-spacing:.02em;color:#3B4150;
+  }
+  .sb-right{display:flex;align-items:center;gap:6px}
+  .sb-bars{display:flex;align-items:flex-end;gap:2px;height:10px}
+  .sb-bars i{width:2.5px;background:#3B4150;border-radius:1px;display:block}
+  .sb-bars i:nth-child(1){height:3px}
+  .sb-bars i:nth-child(2){height:5px}
+  .sb-bars i:nth-child(3){height:7px}
+  .sb-bars i:nth-child(4){height:9px}
+  .sb-batt{position:relative;width:18px;height:9.5px;border:1.4px solid #3B4150;border-radius:3px;opacity:.85}
+  .sb-batt::after{content:"";position:absolute;top:1.4px;bottom:1.4px;left:1.4px;right:5px;background:#3B4150;border-radius:1px}
+  .sb-batt::before{content:"";position:absolute;top:2.6px;right:-4px;width:2px;height:4px;background:#3B4150;border-radius:0 1px 1px 0}
+
+  /* ── 앱 헤더 ─────────────────────────────────── */
+  .app-head{
+    flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:9px 20px 12px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
   .brand-mark{
-    width:38px;height:38px;flex:0 0 38px;border-radius:12px;
+    width:36px;height:36px;flex:0 0 36px;border-radius:12px;
     background:var(--chalk);display:grid;place-items:center;color:#FFE9C9;
   }
-  .brand h1{margin:0;font-size:17px;font-weight:800;letter-spacing:-.02em}
-  .brand p{margin:2px 0 0;font-size:11.5px;color:var(--muted);letter-spacing:-.01em}
+  .brand h1{margin:0;font-size:16px;font-weight:800;letter-spacing:-.02em}
+  .brand p{margin:2px 0 0;font-size:11px;color:var(--muted);letter-spacing:-.01em}
   .sync{
-    display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;
-    font-size:11px;font-weight:600;color:var(--ok);background:#EAF6F0;
+    display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;
+    font-size:10.5px;font-weight:700;color:var(--ok);background:#EAF6F0;
     border:1px solid #CFEADD;border-radius:999px;padding:5px 9px;white-space:nowrap;
   }
-  .sync i{width:6px;height:6px;border-radius:50%;background:var(--ok);display:block}
+  .sync i{width:5px;height:5px;border-radius:50%;background:var(--ok);display:block}
 
-  form{padding:16px 20px 18px;display:grid;gap:13px}
-  .field{display:grid;gap:7px}
+  /* ── 탭 ──────────────────────────────────────── */
+  .tabs{
+    position:relative;flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;
+    margin:0 16px 12px;padding:5px;background:#F2ECE1;border-radius:15px;
+    border:1px solid #EDE6D8;
+  }
+  .tab{
+    position:relative;z-index:1;appearance:none;cursor:pointer;font:inherit;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    padding:9px 4px;border:0;background:transparent;border-radius:11px;
+    font-size:13px;font-weight:700;letter-spacing:-.02em;color:#8A8578;
+    transition:color .28s;
+  }
+  .tab svg{width:15px;height:15px;flex:0 0 15px}
+  .tab.on{color:var(--chalk)}
+  .tab-badge{
+    display:none;min-width:17px;height:17px;padding:0 4px;border-radius:999px;
+    background:var(--kid1);color:#fff;font-size:10px;font-weight:800;line-height:17px;text-align:center;
+    font-variant-numeric:tabular-nums;
+  }
+  .tab.on .tab-badge{display:inline-block}
+  .tab-ind{
+    position:absolute;z-index:0;top:5px;left:5px;height:calc(100% - 10px);
+    width:calc(50% - 5px);background:#fff;border-radius:11px;
+    box-shadow:0 4px 12px -6px rgba(48,38,22,.4), 0 1px 2px rgba(48,38,22,.05);
+    transition:transform .42s var(--ease);
+  }
+  .phone[data-tab="cal"] .tab-ind{transform:translateX(100%)}
+
+  /* ── 슬라이드 뷰포트 ─────────────────────────── */
+  .viewport{position:relative;flex:1;min-height:0;overflow:hidden}
+  .track{
+    display:flex;height:100%;width:200%;
+    transition:transform .46s var(--ease);
+    will-change:transform;
+  }
+  .phone[data-tab="cal"] .track{transform:translateX(-50%)}
+  .panel{
+    width:50%;height:100%;overflow-y:auto;overscroll-behavior:contain;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .panel::-webkit-scrollbar{width:0;height:0}
+
+  /* ── 1. 일정 등록 ────────────────────────────── */
+  .panel-add{padding:14px 18px 34px}
+  form{display:grid;gap:12px}
+  .field{display:grid;gap:6px}
   .label{
     display:flex;align-items:center;justify-content:space-between;gap:8px;
-    font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.02em;
+    font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.01em;
   }
+  .hint-dim{font-size:10.5px;font-weight:600;color:#B3AC9E}
   .kids{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .kid{
     appearance:none;cursor:pointer;font:inherit;text-align:left;
     display:flex;align-items:center;gap:8px;
     padding:11px 12px;border-radius:14px;background:#FCFAF6;
     border:1.5px solid var(--line);color:var(--ink);
-    transition:border-color .16s, background .16s, transform .12s, box-shadow .16s;
+    transition:border-color .18s, background .18s, transform .12s, box-shadow .18s;
   }
   .kid .dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px;background:var(--kid1);box-shadow:0 0 0 3px var(--kid1-soft)}
   .kid b{font-size:13.5px;font-weight:700;letter-spacing:-.01em}
-  .kid small{font-size:11px;color:var(--muted);margin-left:auto}
+  .kid small{font-size:10.5px;color:var(--muted);margin-left:auto;font-weight:600}
   .kid[data-kid="2"] .dot{background:var(--kid2);box-shadow:0 0 0 3px var(--kid2-soft)}
-  .kid[aria-pressed="true"][data-kid="1"]{border-color:var(--kid1);background:var(--kid1-soft);box-shadow:0 6px 16px -12px var(--kid1)}
-  .kid[aria-pressed="true"][data-kid="2"]{border-color:var(--kid2);background:var(--kid2-soft);box-shadow:0 6px 16px -12px var(--kid2)}
-  .kid[aria-pressed="true"] b{color:inherit}
+  .kid[aria-pressed="true"][data-kid="1"]{border-color:var(--kid1);background:var(--kid1-soft);box-shadow:0 8px 18px -14px var(--kid1)}
+  .kid[aria-pressed="true"][data-kid="2"]{border-color:var(--kid2);background:var(--kid2-soft);box-shadow:0 8px 18px -14px var(--kid2)}
   .kid:active{transform:scale(.985)}
 
   .date-row{display:flex;align-items:center;gap:8px}
   input,textarea{
-    font:inherit;color:var(--ink);width:100%;
+    font:inherit;font-size:13.5px;color:var(--ink);width:100%;
     background:#FCFAF6;border:1.5px solid var(--line);border-radius:13px;
-    padding:11px 12px;outline:none;transition:border-color .16s, background .16s;
-    letter-spacing:-.01em;
+    padding:11px 12px;outline:none;letter-spacing:-.01em;
+    transition:border-color .16s, background .16s;
   }
-  input::placeholder,textarea::placeholder{color:#B3B7BE}
+  input::placeholder,textarea::placeholder{color:#B6B0A4}
   input:focus,textarea:focus{border-color:#C9BFA9;background:#fff}
   input[type="date"]{flex:1;min-width:0;font-variant-numeric:tabular-nums}
-  textarea{resize:vertical;min-height:44px;line-height:1.45}
+  textarea{resize:none;line-height:1.45}
   .dow{
-    flex:0 0 auto;font-size:12px;font-weight:700;color:var(--muted);
-    background:#F3EEE4;border-radius:9px;padding:8px 10px;white-space:nowrap;
+    flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--muted);
+    background:#F3EEE4;border-radius:10px;padding:9px 10px;white-space:nowrap;
   }
   .dow.weekend{color:#B4432F;background:#FBEDE7}
 
@@ -121,34 +183,34 @@
     border:1px dashed #DCD3C1;border-radius:16px;padding:11px 12px 10px;background:#FDFBF6;
     display:grid;gap:8px;
   }
-  .paste .label{font-size:11px}
-  .paste textarea{background:#fff;border-color:var(--line-soft);font-size:12.5px;min-height:58px}
+  .paste .label{font-size:10.5px}
+  .paste textarea{background:#fff;border-color:var(--line-soft);font-size:12px;min-height:56px}
   .ghost{
-    appearance:none;cursor:pointer;font:inherit;font-size:11px;font-weight:700;
+    appearance:none;cursor:pointer;font:inherit;font-size:10.5px;font-weight:700;
     color:var(--kid1);background:#fff;border:1px solid #F0D5CC;border-radius:999px;
     padding:4px 9px;white-space:nowrap;
   }
   .ghost:hover{background:var(--kid1-soft)}
-  .paste-actions{display:flex;align-items:center;gap:8px;min-height:26px}
+  .paste-actions{display:flex;align-items:center;gap:8px;min-height:26px;flex-wrap:wrap}
   .mini{
-    appearance:none;cursor:pointer;font:inherit;font-size:11.5px;font-weight:700;
+    appearance:none;cursor:pointer;font:inherit;font-size:11px;font-weight:700;
     color:#fff;background:var(--chalk);border:0;border-radius:999px;padding:6px 11px;
   }
   .mini:active{transform:scale(.98)}
-  .paste-hint{font-size:11px;color:var(--ok);font-weight:600;opacity:0;transition:opacity .3s}
+  .paste-hint{font-size:10.5px;color:var(--ok);font-weight:700;opacity:0;transition:opacity .3s}
   .paste-hint.on{opacity:1}
 
   .cta{
     appearance:none;cursor:pointer;font:inherit;
-    margin-top:2px;width:100%;border:0;border-radius:16px;padding:15px 16px;
-    background:var(--chalk);color:#FFF7EC;font-size:15px;font-weight:800;letter-spacing:-.01em;
+    margin-top:4px;width:100%;border:0;border-radius:16px;padding:15px 14px;
+    background:var(--chalk);color:#FFF7EC;font-size:14.5px;font-weight:800;letter-spacing:-.02em;
     display:flex;align-items:center;justify-content:center;gap:8px;
-    box-shadow:0 14px 26px -18px rgba(32,41,61,.9);
+    box-shadow:0 16px 28px -20px rgba(32,41,61,.95);
     transition:transform .12s, filter .18s;
   }
   .cta:hover{filter:brightness(1.08)}
   .cta:active{transform:translateY(1px) scale(.995)}
-  .cta[disabled]{opacity:.8;cursor:progress}
+  .cta[disabled]{cursor:progress;filter:brightness(.98)}
   .cta.shake{animation:shake .38s}
   @keyframes shake{
     0%,100%{transform:translateX(0)}
@@ -157,237 +219,283 @@
   }
   .spinner{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,247,236,.35);border-top-color:#FFF7EC;animation:spin .7s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
-  .fine{margin:0;text-align:center;font-size:11px;color:var(--faint);letter-spacing:-.01em}
+  .fine{margin:0;text-align:center;font-size:10.5px;color:var(--faint);letter-spacing:-.01em}
 
-  /* ── 가족 캘린더 패널 ─────────────────────────── */
-  .cal{
-    background:var(--card);border:1px solid var(--line);border-radius:26px;
-    box-shadow:var(--shadow);padding:18px 18px 12px;min-width:0;
-  }
-  .cal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .eyebrow{margin:0 0 3px;font-size:10.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--faint)}
-  .cal-head h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-  .cal-head h2 span{font-weight:600;color:var(--muted);font-size:13px;letter-spacing:0;margin-left:7px}
-  .share{display:flex;align-items:center;gap:6px;padding-top:2px}
+  /* ── 2. 가족 캘린더 ──────────────────────────── */
+  .panel-cal{padding:16px 16px 84px;display:flex;flex-direction:column}
+  .cal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .eyebrow{margin:0 0 4px;font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--faint)}
+  .cal-head h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .cal-head h2 span{font-weight:700;color:var(--muted);font-size:11.5px;letter-spacing:0;margin-left:6px}
+  .share{display:flex;align-items:center;padding-top:4px}
   .av{
     width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
-    font-size:10.5px;font-weight:800;color:#fff;background:#9A8C74;border:2px solid #fff;
-    margin-left:-7px;
+    font-size:10px;font-weight:800;color:#fff;background:#9A8C74;border:2px solid #fff;
+    margin-left:-8px;
   }
   .av:nth-child(1){margin-left:0;background:#B98A5E}
   .av:nth-child(2){background:#7E8A6B}
   .av:nth-child(3){background:#8C7A96}
-  .share em{font-style:normal;font-size:11px;color:var(--muted);font-weight:600;margin-left:4px;white-space:nowrap}
+  .share-note{margin:6px 0 0;font-size:10.5px;color:var(--faint);font-weight:600}
 
-  .week{
-    margin-top:14px;
-    display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
-    border-top:1px solid var(--line-soft);
+  .weekgrid{
+    display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;
+    margin-top:12px;
   }
-  .day{padding:10px 6px 6px;min-width:0;border-left:1px solid var(--line-soft);transition:background .4s}
-  .day:first-child{border-left:0}
-  .day-head{display:grid;gap:1px;justify-items:center;margin-bottom:8px}
-  .day-head .dw{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.04em}
-  .day-head .dn{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);
-    width:26px;height:26px;display:grid;place-items:center;border-radius:50%}
+  .day{
+    min-width:0;min-height:132px;display:flex;flex-direction:column;gap:4px;
+    padding:6px 3px 6px;border-radius:12px;
+    background:#FCFAF6;border:1px solid var(--line-soft);
+    transition:background .5s, box-shadow .5s, border-color .5s;
+  }
+  .day-head{display:grid;gap:1px;justify-items:center;margin-bottom:1px}
+  .day-head .dw{font-size:9.5px;font-weight:700;color:#9A9488;letter-spacing:.04em}
+  .day-head .dn{
+    font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);
+    width:23px;height:23px;display:grid;place-items:center;border-radius:50%;
+  }
   .day.sat .dw,.day.sat .dn{color:#2F62C4}
   .day.sun .dw,.day.sun .dn{color:#C2493A}
+  .day.today{border-color:#DCD3C1;background:#fff;box-shadow:0 6px 16px -12px rgba(48,38,22,.4)}
   .day.today .dn{background:var(--chalk);color:#FFF3DF}
   .day.today .dw{color:var(--chalk)}
-  .day.flash{background:linear-gradient(180deg,rgba(217,85,58,.10),rgba(217,85,58,0) 88%)}
-  .events{display:grid;gap:5px;align-content:start;min-height:56px}
+  .day.flash{background:linear-gradient(180deg,#FBEDE7,#FFFDFA 85%);border-color:#F0D5CC;box-shadow:0 0 0 2px rgba(217,85,58,.22), 0 10px 22px -16px rgba(217,85,58,.9)}
+  .events{display:grid;gap:4px;align-content:start;min-height:0}
+
   .ev{
-    display:block;border-radius:8px;padding:5px 6px 5px 7px;
-    background:var(--fam-soft);border-left:3px solid var(--fam);
-    font-size:11px;line-height:1.28;letter-spacing:-.015em;
+    position:relative;border-radius:7px;padding:4px 4px 4px 5px;
+    background:var(--fam-soft);border-left:2.5px solid var(--fam);
+    font-size:9.5px;font-weight:700;line-height:1.3;letter-spacing:-.02em;
     color:#26304A;overflow-wrap:anywhere;
   }
-  .ev b{display:block;font-weight:700}
-  .ev span{display:block;font-size:10px;color:#5A6478;margin-top:1px;font-variant-numeric:tabular-nums}
-  .ev.k1{background:var(--kid1-soft);border-left-color:var(--kid1);color:#8E3520}
-  .ev.k1 span{color:#A75B46}
-  .ev.k2{background:var(--kid2-soft);border-left-color:var(--kid2);color:#0C5D60}
-  .ev.k2 span{color:#3F8386}
-  .ev.new{animation:pop .45s cubic-bezier(.2,.9,.2,1);box-shadow:0 0 0 3px rgba(217,85,58,.22)}
+  .ev.k1{background:var(--kid1-soft);border-left-color:var(--kid1);color:var(--kid1-deep)}
+  .ev.k2{background:var(--kid2-soft);border-left-color:var(--kid2);color:var(--kid2-deep)}
+  .ev.pop{animation:pop .5s cubic-bezier(.2,.9,.2,1)}
   @keyframes pop{
-    0%{opacity:0;transform:translateY(-8px) scale(.94)}
+    0%{opacity:0;transform:translateY(-9px) scale(.88)}
+    55%{opacity:1;transform:translateY(0) scale(1.05)}
     100%{opacity:1;transform:translateY(0) scale(1)}
   }
-  .ev .tag{
-    display:inline-block;font-size:8.5px;font-weight:800;letter-spacing:.06em;
-    background:var(--kid1);color:#fff;border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:1px;
+  .ev.new::after{
+    content:"";position:absolute;inset:0;border-radius:7px;pointer-events:none;
+    box-shadow:0 0 0 2px rgba(217,85,58,.55), 0 0 16px rgba(217,85,58,.5);
+    animation:glow 1.5s ease-out 2;
   }
-  .ev.k2 .tag{background:var(--kid2)}
-  .ev.fam .tag{background:var(--fam)}
+  .ev.k2.new::after{box-shadow:0 0 0 2px rgba(19,127,131,.5), 0 0 16px rgba(19,127,131,.45)}
+  @keyframes glow{
+    0%{opacity:0}30%{opacity:1}100%{opacity:0}
+  }
+  .ev .newtag{
+    position:absolute;top:-6px;right:-2px;
+    font-size:6.5px;font-weight:800;letter-spacing:.06em;
+    background:var(--kid1);color:#fff;border-radius:4px;padding:1px 3px;
+    box-shadow:0 2px 6px -2px rgba(0,0,0,.35);
+  }
+  .ev.k2 .newtag{background:var(--kid2)}
+  .ev.fam .newtag{background:var(--fam)}
 
-  .prep{margin-top:14px;padding:12px 0 2px;border-top:1px dashed var(--line);display:grid;gap:9px}
-  .prep-title{margin:0;font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--faint)}
+  .prep{margin-top:16px;padding-top:13px;border-top:1px dashed var(--line);display:grid;gap:9px}
+  .prep-title{margin:0;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--faint)}
   .chips{display:flex;flex-wrap:wrap;gap:6px}
   .chip{
     display:inline-flex;align-items:center;gap:5px;
-    font-size:11.5px;font-weight:600;letter-spacing:-.01em;color:#3B4150;
+    font-size:11px;font-weight:600;letter-spacing:-.01em;color:#3B4150;
     background:#FAF7F0;border:1px solid var(--line);border-radius:999px;padding:5px 10px 5px 8px;
   }
   .chip i{width:6px;height:6px;border-radius:50%;background:var(--kid1);display:block}
   .chip.k2 i{background:var(--kid2)}
   .chip.fam i{background:var(--fam)}
   .chip.empty{color:var(--faint);border-style:dashed;background:transparent}
-  .chip.pop{animation:chipIn .45s cubic-bezier(.2,.9,.2,1)}
-  @keyframes chipIn{0%{opacity:0;transform:scale(.85)}100%{opacity:1;transform:scale(1)}}
+  .chip.pop{animation:chipIn .5s cubic-bezier(.2,.9,.2,1)}
+  @keyframes chipIn{0%{opacity:0;transform:scale(.82)}100%{opacity:1;transform:scale(1)}}
 
-  .cal-foot{
-    margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft);
-    display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--faint);flex-wrap:wrap;
+  .cal-note{
+    margin-top:14px;display:flex;align-items:center;gap:6px;
+    font-size:10px;color:var(--faint);font-weight:600;
   }
-  .cal-foot .g{
-    width:16px;height:16px;border-radius:50%;background:#fff;border:1px solid var(--line);
-    display:grid;place-items:center;font-size:10px;font-weight:800;color:#4285F4;
+  .cal-note .g{
+    width:15px;height:15px;border-radius:50%;background:#fff;border:1px solid var(--line);
+    display:grid;place-items:center;font-size:9px;font-weight:800;color:#4285F4;
   }
-  .cal-foot button{
-    appearance:none;cursor:pointer;font:inherit;font-size:10.5px;color:var(--faint);
-    background:transparent;border:0;padding:2px 2px;margin-left:auto;text-decoration:underline;text-underline-offset:2px;
-  }
-  .cal-foot button:hover{color:var(--muted)}
 
-  /* ── 토스트 ──────────────────────────────────── */
+  /* ── 초기화 · 토스트 ─────────────────────────── */
+  .reset{
+    position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));
+    z-index:6;appearance:none;cursor:pointer;font:inherit;font-size:11.5px;font-weight:700;
+    display:inline-flex;align-items:center;gap:5px;
+    color:#5F5A4E;background:#FFFDF8;border:1px solid var(--line);
+    border-radius:999px;padding:8px 13px;
+    box-shadow:0 10px 22px -14px rgba(48,38,22,.6), 0 1px 2px rgba(48,38,22,.06);
+    opacity:0;transform:translateY(6px);pointer-events:none;
+    transition:opacity .3s, transform .3s, background .2s;
+  }
+  .reset:hover{background:#fff}
+  .reset:active{transform:translateY(0) scale(.98)}
+  .phone[data-tab="cal"] .reset{opacity:1;transform:none;pointer-events:auto}
+
   .toast{
-    position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));z-index:20;
-    transform:translate(-50%,26px);opacity:0;pointer-events:none;
-    display:flex;align-items:center;gap:11px;
-    background:#1B2028;color:#FFF6E9;border-radius:16px;padding:12px 18px 12px 13px;
-    box-shadow:0 22px 40px -20px rgba(20,18,12,.8);
-    transition:transform .4s cubic-bezier(.2,.9,.2,1), opacity .3s;
-    max-width:calc(100vw - 32px);
+    position:absolute;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));z-index:7;
+    transform:translate(-50%,22px) scale(.97);opacity:0;pointer-events:none;
+    display:flex;align-items:center;gap:10px;
+    width:calc(100% - 40px);max-width:360px;
+    background:#1B2028;color:#FFF6E9;border-radius:16px;padding:11px 14px 11px 11px;
+    box-shadow:0 26px 44px -24px rgba(20,18,12,.85), 0 2px 8px rgba(20,18,12,.2);
+    transition:transform .42s var(--ease), opacity .3s;
   }
-  .toast.on{transform:translate(-50%,0);opacity:1}
+  .toast.on{transform:translate(-50%,0) scale(1);opacity:1}
   .toast .chk{
     width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:var(--ok);
     display:grid;place-items:center;
   }
-  .toast strong{display:block;font-size:13px;font-weight:800;letter-spacing:-.01em}
-  .toast small{display:block;font-size:10.5px;color:#C8CEDA;margin-top:2px}
+  .toast strong{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.02em}
+  .toast small{display:block;font-size:10px;color:#C2C9D6;margin-top:2px;letter-spacing:-.01em}
+  .toast.warn .chk{background:#C9762A}
 
-  @media (max-width:760px){
-    body{padding:18px 14px calc(28px + env(safe-area-inset-bottom))}
-    .stage{gap:16px}
-    .app{border-radius:22px}
-    .cal{padding:15px 14px 10px;border-radius:22px}
-    .week{grid-template-columns:1fr;border-top:0}
-    .day{display:flex;gap:10px;align-items:flex-start;border-left:0;border-top:1px solid var(--line-soft);padding:9px 2px}
-    .day-head{grid-auto-flow:column;justify-items:start;align-items:center;gap:6px;margin:0;flex:0 0 54px;padding-top:2px}
-    .day-head .dn{width:24px;height:24px;font-size:12.5px}
-    .events{padding-top:1px;min-height:0}
-    .day .events:empty{display:none}
+  /* ── 좁은 화면: 프레임 없이 꽉 채움 ─────────── */
+  @media (max-width:560px), (max-height:700px){
+    body{padding:0;display:block;background:var(--card)}
+    body::before{display:none}
+    .phone{
+      width:100%;height:100dvh;max-width:none;
+      border:0;border-radius:0;box-shadow:none;
+    }
+    .statusbar{display:none}
   }
-  @media (min-width:1000px){
-    .stage{grid-template-columns:420px minmax(0,1fr);gap:26px;align-items:start}
-    .app{margin:0}
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;transition-duration:.01ms !important}
   }
 </style>
 </head>
 <body>
-<div class="stage">
-  <div class="topline"><b>가족 일정 등록 앱</b><span class="dash"></span><span>DEMO</span></div>
+<div class="phone" id="phone" data-tab="add">
 
-  <section class="app" aria-label="일정 입력">
-    <div class="app-head">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
-            <rect x="3.2" y="5" width="17.6" height="16" rx="3.2"></rect>
-            <path d="M3.2 10h17.6M8 3v4M16 3v4"></path>
-            <path d="M8.6 14.4h2.2M13.2 14.4h2.2M8.6 17.6h2.2"></path>
-          </svg>
-        </span>
-        <div>
-          <h1>우리집 일정</h1>
-          <p>알림장 한 장이면 끝</p>
-        </div>
-      </div>
-      <span class="sync"><i></i>가족 캘린더 연결됨</span>
-    </div>
+  <div class="statusbar">
+    <span id="clock">9:41</span>
+    <span class="sb-right">
+      <span class="sb-bars"><i></i><i></i><i></i><i></i></span>
+      <span class="sb-batt"></span>
+    </span>
+  </div>
 
-    <form id="form" novalidate>
-      <div class="field">
-        <div class="label"><span>아이 선택</span></div>
-        <div class="kids" role="group" aria-label="아이 선택">
-          <button type="button" class="kid" data-kid="1" aria-pressed="true">
-            <span class="dot" aria-hidden="true"></span><b>첫째</b><small>초2</small>
-          </button>
-          <button type="button" class="kid" data-kid="2" aria-pressed="false">
-            <span class="dot" aria-hidden="true"></span><b>둘째</b><small>5세</small>
-          </button>
-        </div>
-      </div>
-
-      <div class="field">
-        <label class="label" for="date">날짜</label>
-        <div class="date-row">
-          <input type="date" id="date" required>
-          <span class="dow" id="dow">금요일</span>
-        </div>
-      </div>
-
-      <div class="field">
-        <label class="label" for="title">일정</label>
-        <input type="text" id="title" placeholder="예) 현장학습 신청서 제출" autocomplete="off">
-      </div>
-
-      <div class="field">
-        <label class="label" for="memo">준비물 메모</label>
-        <textarea id="memo" rows="2" placeholder="예) 도시락통, 체육복"></textarea>
-      </div>
-
-      <div class="paste">
-        <div class="label">
-          <label for="sms">알림장 문자 붙여넣기</label>
-          <button type="button" class="ghost" id="sample">샘플 넣기</button>
-        </div>
-        <textarea id="sms" rows="3" placeholder="알림장 · 키즈노트 · 학원 문자를 그대로 붙여넣으세요"></textarea>
-        <div class="paste-actions">
-          <button type="button" class="mini" id="parse">문자에서 일정 뽑기</button>
-          <span class="paste-hint" id="parseHint">날짜·일정·준비물을 채웠어요</span>
-        </div>
-      </div>
-
-      <button type="submit" class="cta" id="submit">
-        <span id="ctaLabel">가족 캘린더에 등록하기</span>
-      </button>
-      <p class="fine">등록하면 가족 공유 캘린더에 바로 올라가요</p>
-    </form>
-  </section>
-
-  <section class="cal" aria-label="가족 캘린더 미리보기">
-    <div class="cal-head">
+  <div class="app-head">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+          <rect x="3.2" y="5" width="17.6" height="16" rx="3.2"></rect>
+          <path d="M3.2 10h17.6M8 3v4M16 3v4"></path>
+          <path d="M8.6 14.4h2.2M13.2 14.4h2.2M8.6 17.6h2.2"></path>
+        </svg>
+      </span>
       <div>
-        <p class="eyebrow">가족 공유 캘린더</p>
-        <h2 id="monthLabel">2026년 12월<span id="weekLabel">이번 주</span></h2>
-      </div>
-      <div class="share" aria-label="가족 3명 공유 중">
-        <span class="av">엄</span><span class="av">아</span><span class="av">할</span>
-        <em>3명 공유 중</em>
+        <h1>우리집 일정</h1>
+        <p>알림장 한 장이면 끝</p>
       </div>
     </div>
-    <div class="week" id="week"></div>
-    <div class="prep">
-      <p class="prep-title">이번 주 준비물</p>
-      <div class="chips" id="chips"></div>
-    </div>
-    <div class="cal-foot">
-      <span class="g" aria-hidden="true">G</span>
-      <span>Google 캘린더와 연결된 미리보기</span>
-      <button type="button" id="reset">↺ 처음 상태로</button>
-    </div>
-  </section>
-</div>
+    <span class="sync"><i></i>3명 공유 중</span>
+  </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite">
-  <span class="chk" aria-hidden="true">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"></path></svg>
-  </span>
-  <div>
-    <strong>가족 캘린더에 등록 완료!</strong>
-    <small id="toastSub">가족 3명에게 공유 완료 · 이번 주 금요일</small>
+  <nav class="tabs" role="tablist" aria-label="화면 전환">
+    <span class="tab-ind" aria-hidden="true"></span>
+    <button type="button" class="tab on" id="tab-add" role="tab" data-tab="add" aria-selected="true" aria-controls="panel-add">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"></path></svg>
+      일정 등록
+    </button>
+    <button type="button" class="tab" id="tab-cal" role="tab" data-tab="cal" aria-selected="false" aria-controls="panel-cal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3.2" y="5" width="17.6" height="16" rx="3.2"></rect><path d="M3.2 10h17.6M8 3v4M16 3v4"></path></svg>
+      가족 캘린더
+      <span class="tab-badge" id="tabCount">0</span>
+    </button>
+  </nav>
+
+  <div class="viewport">
+    <div class="track" id="track">
+
+      <!-- ── 탭 1: 일정 등록 ───────────────────── -->
+      <section class="panel panel-add" id="panel-add" role="tabpanel" aria-labelledby="tab-add">
+        <form id="form" novalidate>
+          <div class="field">
+            <div class="label"><span>아이 선택</span><small class="hint-dim">누구 일정인가요?</small></div>
+            <div class="kids" role="group" aria-label="아이 선택">
+              <button type="button" class="kid" data-kid="1" aria-pressed="true">
+                <span class="dot" aria-hidden="true"></span><b>첫째</b><small>초2</small>
+              </button>
+              <button type="button" class="kid" data-kid="2" aria-pressed="false">
+                <span class="dot" aria-hidden="true"></span><b>둘째</b><small>5세</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="date">날짜</label>
+            <div class="date-row">
+              <input type="date" id="date" required>
+              <span class="dow" id="dow">금요일</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="title">일정</label>
+            <input type="text" id="title" placeholder="예) 현장학습 신청서 제출" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label class="label" for="memo">준비물 메모</label>
+            <textarea id="memo" rows="2" placeholder="예) 도시락통, 체육복"></textarea>
+          </div>
+
+          <div class="paste">
+            <div class="label">
+              <label for="sms">알림장 문자 붙여넣기</label>
+              <button type="button" class="ghost" id="sample">샘플 넣기</button>
+            </div>
+            <textarea id="sms" rows="3" placeholder="알림장 · 키즈노트 · 학원 문자를 그대로 붙여넣으세요"></textarea>
+            <div class="paste-actions">
+              <button type="button" class="mini" id="parse">문자에서 일정 뽑기</button>
+              <span class="paste-hint" id="parseHint">날짜·일정·준비물을 채웠어요</span>
+            </div>
+          </div>
+
+          <button type="submit" class="cta" id="submit"><span id="ctaLabel">가족 캘린더에 등록하기</span></button>
+          <p class="fine">등록하면 가족 3명에게 바로 공유돼요</p>
+        </form>
+      </section>
+
+      <!-- ── 탭 2: 가족 캘린더 ─────────────────── -->
+      <section class="panel panel-cal" id="panel-cal" role="tabpanel" aria-labelledby="tab-cal">
+        <div class="cal-head">
+          <div>
+            <p class="eyebrow">가족 공유 캘린더</p>
+            <h2 id="monthLabel">12월 <span id="weekLabel">12/14 ~ 12/20</span></h2>
+          </div>
+          <div class="share" aria-label="가족 3명 공유 중">
+            <span class="av">엄</span><span class="av">아</span><span class="av">할</span>
+          </div>
+        </div>
+        <p class="share-note">엄마 · 아빠 · 할머니가 함께 보는 중</p>
+
+        <div class="weekgrid" id="week"></div>
+
+        <div class="prep">
+          <p class="prep-title">이번 주 준비물</p>
+          <div class="chips" id="chips"></div>
+        </div>
+
+        <div class="cal-note"><span class="g" aria-hidden="true">G</span> Google 캘린더와 연결된 미리보기</div>
+      </section>
+
+    </div>
+  </div>
+
+  <button type="button" class="reset" id="reset">↺ 초기화</button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="chk" aria-hidden="true" id="toastIcon">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"></path></svg>
+    </span>
+    <div>
+      <strong id="toastTitle">가족 캘린더에 등록 완료!</strong>
+      <small id="toastSub">가족 3명에게 공유 완료</small>
+    </div>
   </div>
 </div>
 
@@ -398,32 +506,50 @@
   const $ = (s) => document.querySelector(s);
 
   const els = {
-    form: $('#form'), week: $('#week'), month: $('#monthLabel'), weekLabel: $('#weekLabel'),
+    phone: $('#phone'), track: $('#track'), week: $('#week'), month: $('#monthLabel'), weekLabel: $('#weekLabel'),
+    clock: $('#clock'),
     date: $('#date'), dow: $('#dow'), title: $('#title'), memo: $('#memo'),
     sms: $('#sms'), sample: $('#sample'), parse: $('#parse'), hint: $('#parseHint'),
-    submit: $('#submit'), ctaLabel: $('#ctaLabel'), toast: $('#toast'), toastSub: $('#toastSub'),
-    reset: $('#reset')
+    form: $('#form'), submit: $('#submit'), ctaLabel: $('#ctaLabel'),
+    toast: $('#toast'), toastTitle: $('#toastTitle'), toastSub: $('#toastSub'), toastIcon: $('#toastIcon'),
+    reset: $('#reset'), tabAdd: $('#tab-add'), tabCal: $('#tab-cal'), tabCount: $('#tabCount')
   };
 
   let selectedKid = 1;
+  let currentTab = 'add';
+  let busy = false;
 
   /* 날짜 도우미 ------------------------------------------------- */
   const pad = (n) => String(n).padStart(2,'0');
   const ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
   const addDays = (d, n) => { const x = new Date(d.getTime()); x.setDate(x.getDate()+n); return x; };
-
   function mondayOf(d){
     const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-    const day = x.getDay();           // 0=일
+    const day = x.getDay();
     return addDays(x, day === 0 ? -6 : 1 - day);
   }
   const TODAY = new Date();
   const MON = mondayOf(TODAY);
   const FRI = addDays(MON, 4);
 
-  /* 처음 화면: 이번 주 금요일 현장학습 ------------------------- */
+  /* 상태 표시 시계 ------------------------------------------------ */
+  els.clock && (els.clock.textContent = pad(TODAY.getHours()) + ':' + pad(TODAY.getMinutes()));
+
+  /* 탭 전환 ------------------------------------------------------ */
+  function go(tab){
+    if(currentTab === tab) return;
+    currentTab = tab;
+    els.phone.setAttribute('data-tab', tab);
+    els.tabAdd.classList.toggle('on', tab === 'add');
+    els.tabCal.classList.toggle('on', tab === 'cal');
+    els.tabAdd.setAttribute('aria-selected', String(tab === 'add'));
+    els.tabCal.setAttribute('aria-selected', String(tab === 'cal'));
+  }
+  els.tabAdd.addEventListener('click', () => go('add'));
+  els.tabCal.addEventListener('click', () => go('cal'));
+
+  /* 처음 화면: 이번 주 금요일 현장학습 ---------------------------- */
   function seed(){
-    selectedKid = 1;
     setKid(1);
     els.date.value = ymd(FRI);
     els.title.value = '현장학습 신청서 제출';
@@ -431,7 +557,6 @@
     els.sms.value = '';
     els.hint.classList.remove('on');
   }
-
   function setKid(k){
     selectedKid = k;
     document.querySelectorAll('.kid').forEach(b => {
@@ -442,42 +567,42 @@
     btn.addEventListener('click', () => setKid(Number(btn.dataset.kid)));
   });
 
-  /* 요일 표시 ---------------------------------------------------- */
   function syncDow(){
     if(!els.date.value){ els.dow.textContent = '—'; return; }
     const d = new Date(els.date.value + 'T00:00:00');
-    const w = WEEK[d.getDay()];
-    els.dow.textContent = w + '요일';
+    els.dow.textContent = WEEK[d.getDay()] + '요일';
     els.dow.classList.toggle('weekend', d.getDay() === 0 || d.getDay() === 6);
   }
   els.date.addEventListener('change', syncDow);
   els.date.addEventListener('input', syncDow);
 
-  /* 이번 주 렌더링 ----------------------------------------------- */
-  // 샘플 일정 (모두 가상의 내용)
+  /* 샘플 일정 (모두 가상의 내용) ---------------------------------- */
   function baseEvents(){
     return [
-      { date: ymd(MON),  kid: 1, title: '수영 교습', time: '17:00', memo: '수영복, 수건' },
-      { date: ymd(addDays(MON,2)), kid: 2, title: '어린이집 생일파티', time: '오전', memo: '과일 도시락' },
-      { date: ymd(addDays(MON,3)), kid: 0, title: '할머니 생신 저녁', time: '19:00', memo: '' },
-      { date: ymd(addDays(MON,5)), kid: 1, title: '태권도 승급심사', time: '11:00', memo: '도복' }
+      { date: ymd(MON),            kid: 1, title: '수영 교습',        memo: '수영복, 수건' },
+      { date: ymd(addDays(MON,2)), kid: 2, title: '어린이집 생일파티', memo: '과일 도시락' },
+      { date: ymd(addDays(MON,3)), kid: 0, title: '할머니 생신 저녁', memo: '' },
+      { date: ymd(addDays(MON,5)), kid: 1, title: '태권도 승급심사',   memo: '도복' }
     ];
   }
   let events = baseEvents();
 
+  /* 이번 주 그리드 ------------------------------------------------- */
   function renderWeek(){
     els.week.innerHTML = '';
     const todayKey = ymd(TODAY);
     for(let i=0;i<7;i++){
       const d = addDays(MON, i);
       const key = ymd(d);
-      const day = document.createElement('div');
       const wd = d.getDay();
+      const day = document.createElement('div');
       day.className = 'day' + (wd===6?' sat':'') + (wd===0?' sun':'') + (key===todayKey?' today':'');
       day.dataset.date = key;
+
       const head = document.createElement('div');
       head.className = 'day-head';
       head.innerHTML = '<span class="dw">' + WEEK[wd] + '</span><span class="dn">' + d.getDate() + '</span>';
+
       const list = document.createElement('div');
       list.className = 'events';
       day.append(head, list);
@@ -485,23 +610,27 @@
     }
     events.forEach(ev => paintEvent(ev, false));
     const weekEnd = addDays(MON,6);
-    els.month.innerHTML = MON.getFullYear() + '년 ' + (MON.getMonth()+1) + '월<span id="weekLabel">' + (MON.getMonth()+1) + '/' + MON.getDate() + ' ~ ' + (weekEnd.getMonth()+1) + '/' + weekEnd.getDate() + '</span>';
+    els.month.firstChild.nodeValue = MON.getFullYear() + '년 ' + (MON.getMonth()+1) + '월 ';
+    els.weekLabel.textContent = (MON.getMonth()+1) + '/' + MON.getDate() + ' ~ ' + (weekEnd.getMonth()+1) + '/' + weekEnd.getDate();
+    updateCount();
   }
 
   function paintEvent(ev, isNew){
     const cell = els.week.querySelector('.day[data-date="' + ev.date + '"] .events');
-    if(!cell){
-      // 이번 주 밖이면 안내만 (데모 범위 밖)
-      return null;
-    }
+    if(!cell) return null;
     const el = document.createElement('div');
-    el.className = 'ev' + (ev.kid === 1 ? ' k1' : ev.kid === 2 ? ' k2' : ' fam') + (isNew ? ' new' : '');
-    const label = (ev.kid ? KID_NAME[ev.kid] : '가족');
-    el.innerHTML = '<b>' + escapeHTML(ev.title) + (isNew ? '<span class="tag">NEW</span>' : '') + '</b>' +
-                   '<span>' + escapeHTML(label) + (ev.time ? ' · ' + escapeHTML(ev.time) : '') + '</span>';
+    el.className = 'ev' + (ev.kid === 1 ? ' k1' : ev.kid === 2 ? ' k2' : ' fam') + (isNew ? ' pop new' : '');
+    el.innerHTML = (isNew ? '<span class="newtag">NEW</span>' : '') + escapeHTML(ev.title);
+    el.title = (ev.kid ? KID_NAME[ev.kid] : '가족') + ' · ' + ev.title + (ev.memo ? ' (' + ev.memo + ')' : '');
     cell.append(el);
-    if(isNew){ setTimeout(() => el.classList.remove('new'), 2200); }
+    if(isNew){ setTimeout(() => el.classList.remove('new'), 2400); }
     return el;
+  }
+
+  function updateCount(){
+    const inWeek = new Set();
+    for(let i=0;i<7;i++) inWeek.add(ymd(addDays(MON,i)));
+    els.tabCount.textContent = String(events.filter(e => inWeek.has(e.date)).length);
   }
 
   function renderChips(newChipText){
@@ -558,14 +687,13 @@
       if(!isNaN(cand.getTime())) dateStr = ymd(cand);
     }
 
-    let title = '', memo = '';
+    let title, memo = '';
     if(/현장학습/.test(text)){ title = '현장학습 신청서 제출'; memo = '도시락통, 체육복'; }
     else if(/받아쓰기|시험/.test(text)){ title = '받아쓰기 시험'; memo = '받아쓰기 노트'; }
     else if(/준비물/.test(text)){ title = '준비물 챙기기'; memo = '알림장 확인'; }
     else {
       title = text.replace(/\[[^\]]*\]/g,'').split(/[.。!?\n]/)[0].trim().slice(0, 26) || '알림장 일정';
     }
-
     if(/체육복/.test(text) && !/체육복/.test(memo)) memo = memo ? memo + ', 체육복' : '체육복';
 
     setKid(kid);
@@ -579,9 +707,11 @@
     els.hint._t = setTimeout(() => els.hint.classList.remove('on'), 2600);
   });
 
-  /* 등록 --------------------------------------------------------- */
+  /* 등록 → 자동 탭 전환 연출 -------------------------------------- */
   els.form.addEventListener('submit', (e) => {
     e.preventDefault();
+    if(busy) return;
+
     const title = els.title.value.trim();
     if(!title){
       els.submit.classList.add('shake');
@@ -592,39 +722,52 @@
     if(!els.date.value){ els.date.focus(); return; }
 
     const date = els.date.value;
-    const inWeek = !!els.week.querySelector('.day[data-date="' + date + '"]');
+    const cell = els.week.querySelector('.day[data-date="' + date + '"]');
 
+    if(!cell){
+      showToast('이번 주 밖 일정이에요', '이번 주 캘린더에는 표시되지 않아요', true);
+      return;
+    }
+
+    busy = true;
     els.submit.disabled = true;
-    els.ctaLabel.textContent = '등록 중...';
     els.submit.insertAdjacentHTML('afterbegin', '<span class="spinner" aria-hidden="true"></span>');
+    els.ctaLabel.textContent = '가족 캘린더에 올리는 중...';
 
+    /* ① 0.4초 로딩 → ② 가족 캘린더 탭으로 스르륵 전환 → ③ 배지 쏙 + 반짝 */
     setTimeout(() => {
-      const ev = { date, kid: selectedKid, title, time: '', memo: els.memo.value.trim() };
-      events.push(ev);
-      const el = paintEvent(ev, true);
-      renderChips((ev.memo || '').split(/[,，、]/).map(s => s.trim()).filter(Boolean)[0] || '');
-      const cell = els.week.querySelector('.day[data-date="' + date + '"]');
-      if(cell){
-        cell.classList.add('flash');
-        setTimeout(() => cell.classList.remove('flash'), 1600);
-      }
+      go('cal');
+      document.getElementById('panel-cal').scrollTop = 0;
 
-      const d = new Date(date + 'T00:00:00');
-      const label = KID_NAME[selectedKid] + ' · ' + (d.getMonth()+1) + '월 ' + d.getDate() + '일(' + WEEK[d.getDay()] + ')';
-      els.toastSub.textContent = inWeek
-        ? '가족 3명에게 공유 완료 · ' + label
-        : '이번 주 밖 일정이에요 · ' + label;
-      showToast();
+      setTimeout(() => {
+        const ev = { date, kid: selectedKid, title, memo: els.memo.value.trim() };
+        events.push(ev);
+        paintEvent(ev, true);
+        updateCount();
 
-      els.submit.disabled = false;
-      const sp = els.submit.querySelector('.spinner');
-      if(sp) sp.remove();
-      els.ctaLabel.textContent = '가족 캘린더에 등록하기';
-    }, 700);
+        const firstMemo = (ev.memo || '').split(/[,，、]/).map(s => s.trim()).filter(Boolean)[0] || '';
+        renderChips(firstMemo);
+
+        if(cell){ cell.classList.add('flash'); setTimeout(() => cell.classList.remove('flash'), 2000); }
+
+        const d = new Date(date + 'T00:00:00');
+        const label = KID_NAME[selectedKid] + ' · ' + (d.getMonth()+1) + '월 ' + d.getDate() + '일(' + WEEK[d.getDay()] + ')';
+        setTimeout(() => showToast('가족 캘린더에 등록 완료!', '가족 3명에게 공유 완료 · ' + label), 380);
+
+        busy = false;
+        els.submit.disabled = false;
+        const sp = els.submit.querySelector('.spinner');
+        if(sp) sp.remove();
+        els.ctaLabel.textContent = '가족 캘린더에 등록하기';
+      }, 330);
+    }, 400);
   });
 
   let toastTimer;
-  function showToast(){
+  function showToast(title, sub, warn){
+    els.toastTitle.textContent = title;
+    els.toastSub.textContent = sub;
+    els.toast.classList.toggle('warn', !!warn);
     els.toast.classList.add('on');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => els.toast.classList.remove('on'), 3400);
@@ -637,6 +780,7 @@
     renderWeek();
     renderChips();
     els.toast.classList.remove('on');
+    go('add');
   });
 
   /* 시작 --------------------------------------------------------- */
