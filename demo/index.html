@@ -484,7 +484,8 @@
       els.week.append(day);
     }
     events.forEach(ev => paintEvent(ev, false));
-    els.month.innerHTML = MON.getFullYear() + '년 ' + (MON.getMonth()+1) + '월<span id="weekLabel">' + MON.getMonth()+1 + '/' + MON.getDate() + ' ~ ' + addDays(MON,6).getMonth()+1 + '/' + addDays(MON,6).getDate() + '</span>';
+    const weekEnd = addDays(MON,6);
+    els.month.innerHTML = MON.getFullYear() + '년 ' + (MON.getMonth()+1) + '월<span id="weekLabel">' + (MON.getMonth()+1) + '/' + MON.getDate() + ' ~ ' + (weekEnd.getMonth()+1) + '/' + weekEnd.getDate() + '</span>';
   }
 
   function paintEvent(ev, isNew){
