@@ -218,6 +218,15 @@
     /* ── 히어로 ───────────────────────────── */
     .hero {
       position: relative;
+      display: grid;
+      grid-template-areas:
+        "eyebrow"
+        "title"
+        "desc"
+        "visual"
+        "badges"
+        "cta";
+      row-gap: 0;
       background:
         radial-gradient(280px 200px at 100% 0%, rgba(250, 204, 21, 0.22), rgba(250, 204, 21, 0) 70%),
         var(--surface);
@@ -227,6 +236,13 @@
       box-shadow: var(--shadow);
       overflow: hidden;
     }
+
+    .hero-eyebrow { grid-area: eyebrow; }
+    .hero h1 { grid-area: title; }
+    .hero-desc { grid-area: desc; }
+    .hero-visual { grid-area: visual; }
+    .badge-row { grid-area: badges; }
+    .hero-cta { grid-area: cta; }
 
     .hero-eyebrow {
       font-size: 13.5px;
@@ -268,7 +284,8 @@
     }
 
     .hero-visual {
-      margin-bottom: 18px;
+      margin: 2px 0 18px;
+      background: #f7f1e6;
     }
 
     .hero-visual img {
@@ -325,35 +342,44 @@
       color: var(--muted);
     }
 
-    @media (min-width: 900px) {
+    @media (min-width: 880px) {
       .hero {
-        display: grid;
-        grid-template-columns: 1fr 0.95fr;
+        grid-template-columns: 1.15fr 0.85fr;
         grid-template-areas:
-          "eyebrow visual"
-          "title   visual"
-          "desc    visual"
-          "badges  visual"
-          "cta     visual";
-        column-gap: 26px;
-        align-items: start;
-        padding: 30px 28px;
+          "eyebrow badges"
+          "title   badges"
+          "desc    badges"
+          "cta     badges"
+          "visual  visual";
+        column-gap: 28px;
+        padding: 30px 28px 26px;
       }
 
-      .hero-eyebrow { grid-area: eyebrow; }
-      .hero h1 { grid-area: title; font-size: 37px; }
-      .hero-desc { grid-area: desc; }
-      .hero-visual {
-        grid-area: visual;
-        margin: 0;
-        align-self: center;
+      .hero h1 {
+        font-size: 39px;
+        margin-bottom: 14px;
       }
+
+      .hero-desc { margin-bottom: 22px; }
+
       .badge-row {
-        grid-area: badges;
+        align-self: center;
+        align-content: center;
         grid-template-columns: 1fr;
+        margin-bottom: 0;
+        gap: 9px;
       }
-      .hero-cta { grid-area: cta; }
-      .hero-badge { padding: 9px 11px; }
+
+      .hero-badge { padding: 12px 13px; }
+
+      .hero-visual {
+        margin-top: 24px;
+        margin-bottom: 0;
+      }
+
+      .hero-visual img {
+        aspect-ratio: 21 / 8;
+      }
     }
 
     /* ── 전 / 후 ──────────────────────────── */
