@@ -222,7 +222,7 @@
   .fine{margin:0;text-align:center;font-size:10.5px;color:var(--faint);letter-spacing:-.01em}
 
   /* ── 2. 가족 캘린더 ──────────────────────────── */
-  .panel-cal{padding:16px 16px 84px;display:flex;flex-direction:column}
+  .panel-cal{padding:16px 16px 84px;display:flex;flex-direction:column;min-height:100%}
   .cal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
   .eyebrow{margin:0 0 4px;font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--faint)}
   .cal-head h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
@@ -239,12 +239,12 @@
   .share-note{margin:6px 0 0;font-size:10.5px;color:var(--faint);font-weight:600}
 
   .weekgrid{
-    display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;
-    margin-top:12px;
+    display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:4px;
+    margin-top:12px;flex:1 1 auto;min-height:168px;
   }
   .day{
-    min-width:0;min-height:132px;display:flex;flex-direction:column;gap:4px;
-    padding:6px 3px 6px;border-radius:12px;
+    min-width:0;min-height:0;display:flex;flex-direction:column;gap:4px;
+    padding:7px 2px 7px;border-radius:12px;
     background:#FCFAF6;border:1px solid var(--line-soft);
     transition:background .5s, box-shadow .5s, border-color .5s;
   }
@@ -263,10 +263,10 @@
   .events{display:grid;gap:4px;align-content:start;min-height:0}
 
   .ev{
-    position:relative;border-radius:7px;padding:4px 4px 4px 5px;
+    position:relative;border-radius:7px;padding:3px 3px 3px 4px;
     background:var(--fam-soft);border-left:2.5px solid var(--fam);
-    font-size:9.5px;font-weight:700;line-height:1.3;letter-spacing:-.02em;
-    color:#26304A;overflow-wrap:anywhere;
+    font-size:9.5px;font-weight:700;line-height:1.32;letter-spacing:-.03em;
+    color:#26304A;word-break:keep-all;overflow-wrap:anywhere;
   }
   .ev.k1{background:var(--kid1-soft);border-left-color:var(--kid1);color:var(--kid1-deep)}
   .ev.k2{background:var(--kid2-soft);border-left-color:var(--kid2);color:var(--kid2-deep)}
@@ -310,13 +310,21 @@
   @keyframes chipIn{0%{opacity:0;transform:scale(.82)}100%{opacity:1;transform:scale(1)}}
 
   .cal-note{
-    margin-top:14px;display:flex;align-items:center;gap:6px;
+    margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:6px;
     font-size:10px;color:var(--faint);font-weight:600;
   }
   .cal-note .g{
     width:15px;height:15px;border-radius:50%;background:#fff;border:1px solid var(--line);
     display:grid;place-items:center;font-size:9px;font-weight:800;color:#4285F4;
   }
+
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px}
+  .stat{
+    display:grid;gap:2px;padding:9px 8px;border-radius:12px;text-align:center;
+    background:#FBF8F2;border:1px solid var(--line-soft);
+  }
+  .stat b{font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--chalk);font-variant-numeric:tabular-nums}
+  .stat span{font-size:9.5px;font-weight:700;color:var(--faint);letter-spacing:-.02em}
 
   /* ── 초기화 · 토스트 ─────────────────────────── */
   .reset{
@@ -480,6 +488,12 @@
           <div class="chips" id="chips"></div>
         </div>
 
+        <div class="stats">
+          <div class="stat"><b id="statEvents">0</b><span>이번 주 일정</span></div>
+          <div class="stat"><b id="statPreps">0</b><span>준비물</span></div>
+          <div class="stat"><b>3</b><span>함께 보는 가족</span></div>
+        </div>
+
         <div class="cal-note"><span class="g" aria-hidden="true">G</span> Google 캘린더와 연결된 미리보기</div>
       </section>
 
@@ -512,7 +526,8 @@
     sms: $('#sms'), sample: $('#sample'), parse: $('#parse'), hint: $('#parseHint'),
     form: $('#form'), submit: $('#submit'), ctaLabel: $('#ctaLabel'),
     toast: $('#toast'), toastTitle: $('#toastTitle'), toastSub: $('#toastSub'), toastIcon: $('#toastIcon'),
-    reset: $('#reset'), tabAdd: $('#tab-add'), tabCal: $('#tab-cal'), tabCount: $('#tabCount')
+    reset: $('#reset'), tabAdd: $('#tab-add'), tabCal: $('#tab-cal'), tabCount: $('#tabCount'),
+    statEvents: $('#statEvents'), statPreps: $('#statPreps')
   };
 
   let selectedKid = 1;
@@ -630,7 +645,9 @@
   function updateCount(){
     const inWeek = new Set();
     for(let i=0;i<7;i++) inWeek.add(ymd(addDays(MON,i)));
-    els.tabCount.textContent = String(events.filter(e => inWeek.has(e.date)).length);
+    const n = events.filter(e => inWeek.has(e.date)).length;
+    els.tabCount.textContent = String(n);
+    els.statEvents.textContent = String(n);
   }
 
   function renderChips(newChipText){
@@ -648,8 +665,10 @@
     box.innerHTML = '';
     if(!items.length){
       box.innerHTML = '<span class="chip empty">아직 등록된 준비물이 없어요</span>';
+      els.statPreps.textContent = '0';
       return;
     }
+    els.statPreps.textContent = String(items.length);
     items.forEach(it => {
       const s = document.createElement('span');
       s.className = 'chip' + (it.kid === 2 ? ' k2' : it.kid === 0 ? ' fam' : '') +
