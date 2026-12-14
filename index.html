@@ -341,7 +341,7 @@
       }
 
       .hero-eyebrow { grid-area: eyebrow; }
-      .hero h1 { grid-area: title; }
+      .hero h1 { grid-area: title; font-size: 37px; }
       .hero-desc { grid-area: desc; }
       .hero-visual {
         grid-area: visual;
@@ -588,11 +588,7 @@
     .case-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    @media (min-width: 780px) {
-      .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      gap: 18px;
     }
 
     .case {
@@ -611,48 +607,52 @@
     }
 
     .case .visual img {
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 16 / 9.4;
       object-fit: cover;
       object-position: top center;
     }
 
     .case-body {
-      padding: 16px 17px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 12px;
+      padding: 16px 18px 18px;
     }
 
     .case-tag {
+      width: 100%;
       font-size: 11.5px;
       font-weight: 800;
       letter-spacing: 0.02em;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 2px;
     }
 
     .case-body h3 {
-      font-size: 19px;
+      font-size: 21px;
       font-weight: 900;
       letter-spacing: -0.03em;
-      line-height: 1.32;
-      margin-bottom: 4px;
+      line-height: 1.3;
       word-break: keep-all;
     }
 
     .case-body p {
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--muted);
       word-break: keep-all;
     }
 
     .case-metric {
       display: inline-block;
-      margin-top: 11px;
       font-size: 12.5px;
       font-weight: 900;
       color: #713f12;
       background: var(--gold-soft);
       border: 1px solid rgba(234, 179, 8, 0.35);
       border-radius: 999px;
-      padding: 5px 11px;
+      padding: 4px 10px;
+      white-space: nowrap;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -661,7 +661,6 @@
 
     /* 사례 3 — 세로 화면 */
     .case-feature {
-      grid-column: 1 / -1;
       display: grid;
       grid-template-columns: 1fr;
       background: var(--surface);
@@ -696,17 +695,28 @@
       box-shadow: 0 -2px 24px rgba(15, 23, 42, 0.1);
     }
 
+    .case-feature .case-body {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 12px;
+    }
+
+    .case-feature .case-body h3 { font-size: 21px; }
+
+    .case-feature .case-body p { font-size: 14.5px; }
+
     @media (min-width: 780px) {
-      .case-feature { grid-template-columns: 1fr 0.8fr; }
+      .case-feature { grid-template-columns: 1fr 1fr; }
 
       .case-feature .case-body {
         order: 1;
         padding: 26px 24px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: flex-start;
+        align-content: center;
       }
+
+      .case-feature .case-body h3 { font-size: 24px; }
+      .case-feature .case-body p { font-size: 15px; }
 
       .case-feature .visual {
         order: 2;
@@ -716,14 +726,14 @@
         padding-top: 24px;
       }
 
-      .case-feature .visual img { height: 380px; }
+      .case-feature .visual img { height: 460px; }
     }
 
     .case-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-top: 14px;
+      margin-top: 6px;
       font-size: 14.5px;
       font-weight: 800;
       color: var(--ink);
@@ -1523,7 +1533,7 @@
 
         <div class="sim-mini-row">
           <div class="sim-mini"><b id="rYear">876시간</b><span>연간 확보 시간</span></div>
-          <div class="sim-mini"><b id="rDays">9.1일</b><span>8시간 근무일 환산</span></div>
+          <div class="sim-mini"><b id="rDays">109.5일</b><span>1년 근무일 환산</span></div>
         </div>
 
         <div class="bar-row">
