@@ -62,7 +62,7 @@
 
     body {
       padding: 0 16px calc(96px + env(safe-area-inset-bottom));
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     img {
@@ -85,14 +85,104 @@
       padding-top: 16px;
     }
 
-    /* ── 상단 바 ───────────────────────────── */
+    /* ── 상단 바 · 빠른 이동 ───────────────── */
     .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 9px 0 10px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* 헤더 배경을 화면 폭까지 채워 스크롤되는 내용이 비치지 않게 */
+    .topbar::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -16px;
+      right: -16px;
+      background: var(--bg);
+      z-index: -1;
+    }
+
+    .topbar-main {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .quicknav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .quicknav a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      padding: 8px 4px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-2);
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .quicknav a:hover { border-color: var(--gold); }
+
+    .quicknav a:active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+    }
+
+    /* 앵커 이동 시 스티키 헤더에 제목이 가리지 않도록 */
+    #cases,
+    #how,
+    #sim,
+    #faq {
+      scroll-margin-top: 104px;
+    }
+
+    @media (min-width: 720px) {
+      .topbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 12px 0;
+      }
+
+      .topbar-main { flex: 1 1 auto; }
+
+      .quicknav { display: flex; flex: none; }
+
+      .quicknav a {
+        flex: none;
+        padding: 7px 14px;
+        font-size: 13.5px;
+      }
+
+      #cases,
+      #how,
+      #sim,
+      #faq {
+        scroll-margin-top: 80px;
+      }
     }
 
     .brand {
@@ -1344,11 +1434,19 @@
 <body>
   <div class="wrap">
     <header class="topbar">
-      <div class="brand">
-        <span class="brand-badge">AI 바로알기</span>
-        <span class="brand-name">AI업무자동화 스튜디오</span>
+      <div class="topbar-main">
+        <div class="brand">
+          <span class="brand-badge">AI 바로알기</span>
+          <span class="brand-name">AI업무자동화 스튜디오</span>
+        </div>
+        <span class="target-pill">40·50대 비전공자</span>
       </div>
-      <span class="target-pill">40·50대 비전공자</span>
+      <nav class="quicknav" aria-label="페이지 바로가기">
+        <a href="#cases">결과물</a>
+        <a href="#how">진행방식</a>
+        <a href="#sim">효과계산</a>
+        <a href="#faq">FAQ</a>
+      </nav>
     </header>
 
     <!-- 히어로 -->
@@ -1377,6 +1475,55 @@
         </a>
         <span class="hero-note">비전공자 눈높이 · 화면 공유로 진행</span>
       </div>
+    </section>
+
+    <!-- 결과물 사례 -->
+    <section id="cases">
+      <h2 class="section-title">결과물 사례</h2>
+      <p class="section-sub">실제로 만든 화면입니다. 글보다 이미지로 보세요.</p>
+
+      <div class="case-grid">
+        <article class="case">
+          <figure class="visual">
+            <img src="case1.png" alt="스마트 워크 포털 대시보드 화면 — 결재 대기 전표, 외근·출장 현황, 법인카드 정산 큐, 팀원 일일 업무 리포트" />
+          </figure>
+          <div class="case-body">
+            <div class="case-tag">사례 01 · 사내 업무 포털</div>
+            <h3>3개월에 인트라앱 20개</h3>
+            <p>결재·법인카드 정산·업무보고를 한 화면에 모았습니다.</p>
+            <span class="case-metric">앱 20개</span>
+          </div>
+        </article>
+
+        <article class="case">
+          <figure class="visual">
+            <img src="case2.png" alt="맞춤 업무 진단·도입 효과 시뮬레이터 화면 — 팀 규모와 반복 업무를 고르면 절감 시간이 계산됨" />
+          </figure>
+          <div class="case-body">
+            <div class="case-tag">사례 02 · B2B 진단 도구</div>
+            <h3>맞춤 견적 시뮬레이터</h3>
+            <p>조건 몇 개만 넣으면 절감 시간이 바로 계산됩니다.</p>
+            <span class="case-metric">자동 계산</span>
+          </div>
+        </article>
+
+        <article class="case-feature">
+          <div class="case-body">
+            <div class="case-tag">사례 03 · 직접 만든 데모</div>
+            <h3>알림장 문자 → 가족 캘린더</h3>
+            <p>문자를 붙여넣으면 일정과 준비물이 자동으로 정리됩니다.</p>
+            <span class="case-metric">1분 완성</span>
+            <a class="case-link" href="https://byglory-boop.github.io/ai-worklab/demo/">
+              데모 열어보기
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+          <figure class="visual">
+            <img src="case3.png" alt="우리집 일정 가족 캘린더 데모 화면 — 이번 주 일정과 준비물이 한눈에 보이는 모바일 화면" />
+          </figure>
+        </article>
+      </div>
+      <p class="fine">* 실제 구축 경험과 데모로 정리한 예시입니다. 수강생 결과물은 업무에 따라 달라집니다.</p>
     </section>
 
     <!-- 전 / 후 -->
@@ -1450,7 +1597,7 @@
     </section>
 
     <!-- 진행 순서 -->
-    <section>
+    <section id="how">
       <h2 class="section-title">이 순서로 진행합니다</h2>
       <p class="section-sub">한 번에 몰아 배우지 않습니다. 내 업무 하나를 끝까지 만듭니다.</p>
 
@@ -1478,57 +1625,8 @@
       </div>
     </section>
 
-    <!-- 결과물 사례 -->
-    <section>
-      <h2 class="section-title">결과물 사례</h2>
-      <p class="section-sub">실제로 만든 화면입니다. 글보다 이미지로 보세요.</p>
-
-      <div class="case-grid">
-        <article class="case">
-          <figure class="visual">
-            <img src="case1.png" alt="스마트 워크 포털 대시보드 화면 — 결재 대기 전표, 외근·출장 현황, 법인카드 정산 큐, 팀원 일일 업무 리포트" />
-          </figure>
-          <div class="case-body">
-            <div class="case-tag">사례 01 · 사내 업무 포털</div>
-            <h3>3개월에 인트라앱 20개</h3>
-            <p>결재·법인카드 정산·업무보고를 한 화면에 모았습니다.</p>
-            <span class="case-metric">앱 20개</span>
-          </div>
-        </article>
-
-        <article class="case">
-          <figure class="visual">
-            <img src="case2.png" alt="맞춤 업무 진단·도입 효과 시뮬레이터 화면 — 팀 규모와 반복 업무를 고르면 절감 시간이 계산됨" />
-          </figure>
-          <div class="case-body">
-            <div class="case-tag">사례 02 · B2B 진단 도구</div>
-            <h3>맞춤 견적 시뮬레이터</h3>
-            <p>조건 몇 개만 넣으면 절감 시간이 바로 계산됩니다.</p>
-            <span class="case-metric">자동 계산</span>
-          </div>
-        </article>
-
-        <article class="case-feature">
-          <div class="case-body">
-            <div class="case-tag">사례 03 · 직접 만든 데모</div>
-            <h3>알림장 문자 → 가족 캘린더</h3>
-            <p>문자를 붙여넣으면 일정과 준비물이 자동으로 정리됩니다.</p>
-            <span class="case-metric">1분 완성</span>
-            <a class="case-link" href="https://byglory-boop.github.io/ai-worklab/demo/">
-              데모 열어보기
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-          </div>
-          <figure class="visual">
-            <img src="case3.png" alt="우리집 일정 가족 캘린더 데모 화면 — 이번 주 일정과 준비물이 한눈에 보이는 모바일 화면" />
-          </figure>
-        </article>
-      </div>
-      <p class="fine">* 실제 구축 경험과 데모로 정리한 예시입니다. 수강생 결과물은 업무에 따라 달라집니다.</p>
-    </section>
-
     <!-- 시뮬레이터 -->
-    <section class="sim">
+    <section class="sim" id="sim">
       <span class="eyebrow">업무 시간 절감 시뮬레이터</span>
       <h2 class="section-title">내 반복 업무, 한 달에 몇 시간?</h2>
       <p class="section-sub">슬라이더 두 개만 움직여 보세요.</p>
@@ -1631,7 +1729,7 @@
     </section>
 
     <!-- FAQ -->
-    <section>
+    <section id="faq">
       <h2 class="section-title">자주 묻는 질문</h2>
       <div class="faq">
         <details>
