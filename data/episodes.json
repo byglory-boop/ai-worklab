@@ -1,0 +1,54 @@
+[
+  {
+    "id": "ep01",
+    "ep": "01",
+    "category": "규칙 파일(.md)",
+    "tag": "스타터 필수",
+    "title": "AI가 매번 다른 답을 내지 않게 만드는 기본 규칙 파일(.md)",
+    "summary": "말투, 금지사항, 출력 형식, 확인 절차를 한 장에 담아 복사해 바로 쓰는 비개발자용 표준 템플릿입니다.",
+    "templatePath": "templates/ai-rules-office.md",
+    "templateFile": "ai-rules-office.md",
+    "videoUrl": "",
+    "demoUrl": "",
+    "track": "md"
+  },
+  {
+    "id": "ep02",
+    "ep": "02",
+    "category": "업무 자동화",
+    "tag": "사무·보고",
+    "title": "흩어진 주간 업무 메모를 한 장 보고서로 묶는 규칙",
+    "summary": "메모·카톡·메일 조각을 붙여넣으면 완료/진행/이슈/다음 주 계획으로 일정하게 정리합니다.",
+    "templatePath": "templates/weekly-report-auto.md",
+    "templateFile": "weekly-report-auto.md",
+    "videoUrl": "",
+    "demoUrl": "",
+    "track": "auto"
+  },
+  {
+    "id": "ep03",
+    "ep": "03",
+    "category": "라이브 데모",
+    "tag": "직접 체험",
+    "title": "알림장 문자 → 가족 캘린더 일정·준비물 정리",
+    "summary": "긴 문자를 붙여넣어 일정과 준비물을 구조화하는 템플릿과 실제 동작하는 모바일 데모입니다.",
+    "templatePath": "templates/notice-to-calendar.md",
+    "templateFile": "notice-to-calendar.md",
+    "videoUrl": "",
+    "demoUrl": "demo/",
+    "track": "app"
+  },
+  {
+    "id": "ep04",
+    "ep": "04",
+    "category": "웹·앱 제작",
+    "tag": "1인 사업·기획",
+    "title": "내 업무용 1페이지 웹·앱, 화면 3개만 추리는 브리프",
+    "summary": "개발을 몰라도 AI에게 정확히 지시해 소개·문의·예약 화면을 빠르게 완성하기 위한 기획 문서입니다.",
+    "templatePath": "templates/mini-web-brief.md",
+    "templateFile": "mini-web-brief.md",
+    "videoUrl": "",
+    "demoUrl": "",
+    "track": "app"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "siteName": "AI 바로알기",
+  "studioName": "AI업무자동화 스튜디오",
+  "siteUrl": "https://byglory-boop.github.io/ai-worklab/",
+  "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdFQb93hG2qYH8i5cI5lRvE2YQrprdrWQFp_EqNsLTZpQukUQ/viewform",
+  "youtubeChannelUrl": "",
+  "youtubeChannelLabel": "유튜브 채널 바로가기",
+  "formPrefill": {
+    "persona": "",
+    "goal": "",
+    "track": "",
+    "savedHours": ""
+  },
+  "contactEmail": ""
+}
