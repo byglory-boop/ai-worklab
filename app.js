@@ -5,10 +5,14 @@
     siteName: "AI 바로알기",
     studioName: "AI업무자동화 스튜디오",
     siteUrl: "https://byglory-boop.github.io/ai-worklab/",
+    youtubeChannelUrl: "https://www.youtube.com/@ai_worklab_kor",
+    youtubeHandle: "@ai_worklab_kor",
+    youtubeChannelLabel: "AI 바로알기 유튜브",
     formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdFQb93hG2qYH8i5cI5lRvE2YQrprdrWQFp_EqNsLTZpQukUQ/viewform",
-    youtubeChannelUrl: "",
-    youtubeChannelLabel: "유튜브 채널 바로가기",
+    educationFormUrl: "",
+    projectFormUrl: "",
     formPrefill: {
+      type: "",
       persona: "",
       goal: "",
       track: "",
@@ -201,6 +205,23 @@
     }
   };
 
+  var PROJECT_BRIEF_TEMPLATE = [
+    "[AI업무자동화 스튜디오 · 제작·자동화 의뢰 메모]",
+    "1. 업종 / 팀 규모: (예: 세무사무소 4명 / 1인 쇼핑몰)",
+    "2. 자동화하거나 만들고 싶은 업무: (예: 주간 보고서 취합, 견적 시뮬레이터, 예약 페이지)",
+    "3. 현재 작업 방식 및 소요 시간: (예: 엑셀·카톡 수작업, 주 8시간)",
+    "4. 희망 방식: [ ] 제작·자동화 의뢰  [ ] 1:1 교육으로 직접 제작  [ ] 상담 후 결정",
+    "5. 희망 완료 시기 / 참고 링크:"
+  ].join("\n");
+
+  var EDU_BRIEF_TEMPLATE = [
+    "[AI 바로알기 · 1:1 교육 신청 메모]",
+    "1. 현재 상황: (예: 40·50대 비전공자 사무직 / 1인 사업)",
+    "2. AI 사용 경험: (예: ChatGPT 질문만 해봄 / 처음 시작)",
+    "3. 수업으로 완성하고 싶은 업무 도구 1개: (예: 주간 보고서 자동 정리)",
+    "4. 희망 진행 시간대: (예: 평일 저녁 / 주말 오전)"
+  ].join("\n");
+
   var ARROW_SVG =
     '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
@@ -268,10 +289,18 @@
     document.body.removeChild(ta);
   }
 
-  function buildFormUrl(extra) {
+  function buildFormUrl(extra, mode) {
     var base = state.config.formUrl || DEFAULT_CONFIG.formUrl;
+    if (mode === "edu" && state.config.educationFormUrl) {
+      base = state.config.educationFormUrl;
+    } else if (mode === "project" && state.config.projectFormUrl) {
+      base = state.config.projectFormUrl;
+    }
     var map = state.config.formPrefill || {};
     var params = new URLSearchParams();
+    if (mode && map.type) {
+      params.set(map.type, mode === "project" ? "제작·자동화 의뢰" : "1:1 교육 신청");
+    }
     if (extra && extra.persona && map.persona) params.set(map.persona, extra.persona);
     if (extra && extra.goal && map.goal) params.set(map.goal, extra.goal);
     if (extra && extra.track && map.track) params.set(map.track, extra.track);
@@ -295,9 +324,10 @@
   }
 
   function syncFormLinks() {
-    var url = buildFormUrl(getActiveFormExtra());
+    var extra = getActiveFormExtra();
     Array.prototype.forEach.call(document.querySelectorAll("[data-form-link]"), function (a) {
-      a.href = url;
+      var mode = a.getAttribute("data-form-link") || "";
+      a.href = buildFormUrl(extra, mode);
     });
   }
 
@@ -527,6 +557,16 @@
       var closeTarget = e.target.closest("[data-close-modal]");
       if (closeTarget) {
         closeModal(closeTarget.getAttribute("data-close-modal"));
+        return;
+      }
+      var briefBtn = e.target.closest("[data-copy-brief]");
+      if (briefBtn) {
+        var kind = briefBtn.getAttribute("data-copy-brief");
+        if (kind === "project") {
+          copyText(PROJECT_BRIEF_TEMPLATE, "제작·자동화 의뢰 메모 양식을 복사했습니다");
+        } else {
+          copyText(EDU_BRIEF_TEMPLATE, "1:1 교육 신청 메모 양식을 복사했습니다");
+        }
       }
     });
 
@@ -629,10 +669,18 @@
       })
       .join("");
 
+    var isProjectPrimary = pKey === "maker" || (pKey === "ceo" && gKey !== "md");
+    var recLabel = isProjectPrimary ? "추천: 제작·자동화 의뢰" : "추천: 1:1 실전 교육";
+    var primaryMode = isProjectPrimary ? "project" : "edu";
+    var primaryText = isProjectPrimary ? "이 범위로 제작 의뢰하기" : "이 순서로 교육 신청하기";
+    var secondaryMode = isProjectPrimary ? "edu" : "project";
+    var secondaryText = isProjectPrimary ? "직접 배우기(교육)" : "맡기기(제작 의뢰)";
+
     var summaryText = [
       "[AI 바로알기 · 30초 맞춤 진단 결과]",
       "- 현재 상황: " + PERSONA_LABELS[pKey],
       "- 가장 급한 목표: " + GOAL_LABELS[gKey],
+      "- 추천 진행 방식: " + (isProjectPrimary ? "제작·자동화 의뢰 (또는 교육 병행)" : "1:1 실전 교육"),
       "- 추천 트랙: " + t.name,
       "- 예상 절감 시간(시뮬레이터 기준): 월 " + state.sim.monthlySaved + "시간 (연 " + state.sim.yearlySaved + "시간)",
       "- 진행 순서:",
@@ -642,19 +690,21 @@
       "- 추천 무료 자료: " + t.recommendLabel
     ].join("\n");
 
-    var formUrl = buildFormUrl({
+    var extra = {
       persona: PERSONA_LABELS[pKey],
       goal: GOAL_LABELS[gKey],
       track: t.name,
       savedHours: state.sim.monthlySaved + "시간/월 (연 " + state.sim.yearlySaved + "시간)"
-    });
+    };
+    var primaryUrl = buildFormUrl(extra, primaryMode);
+    var secondaryUrl = buildFormUrl(extra, secondaryMode);
 
     resultBox.innerHTML =
       '<div class="track-card">' +
       '<div class="track-head">' +
       '<div class="track-tag-row">' +
       '<span class="track-tag">' +
-      escapeHtml(t.tag) +
+      escapeHtml(recLabel) +
       "</span>" +
       '<span class="track-persona">' +
       escapeHtml(PERSONA_LABELS[pKey]) +
@@ -681,11 +731,22 @@
       '">추천 자료 미리보기</button>' +
       '<button type="button" class="btn btn-secondary btn-sm" id="copyAdvisorSummary">진단 요약 복사</button>' +
       "</div>" +
-      '<a class="btn btn-primary btn-full" data-form-link href="' +
-      escapeHtml(formUrl) +
-      '">이 순서로 1:1 상담 받기 ' +
+      '<a class="btn btn-primary btn-full" data-form-link="' +
+      primaryMode +
+      '" href="' +
+      escapeHtml(primaryUrl) +
+      '">' +
+      escapeHtml(primaryText) +
+      " " +
       ARROW_SVG +
       "</a>" +
+      '<a class="btn btn-secondary btn-sm btn-full" data-form-link="' +
+      secondaryMode +
+      '" href="' +
+      escapeHtml(secondaryUrl) +
+      '">' +
+      escapeHtml(secondaryText) +
+      "으로 문의하기</a>" +
       "</div>" +
       "</div>" +
       "</div>";
